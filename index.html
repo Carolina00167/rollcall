@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>菩提同心點名與午餐主系統</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,sans-serif;background:#f4f6f9;margin:0;padding:12px;color:#333}
+.box{max-width:680px;margin:auto;background:#fff;border-radius:12px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+h2{text-align:center;color:#1a73e8;margin:0 0 12px;font-size:20px}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tab{flex:1;padding:10px 4px;text-align:center;background:#e8eaed;border-radius:8px;font-weight:bold;cursor:pointer;touch-action:manipulation}
+.tab.active{background:#1a73e8;color:#fff}
+.page{display:none}.page.active{display:block}
+select,input,button{padding:9px;font-size:15px;border-radius:8px;border:1px solid #ccc;touch-action:manipulation}
+.card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px;border:1px solid #ddd;border-radius:8px;margin-bottom:8px;gap:6px}
+.card.no-row{background:#fff8f8;border-color:#f5c2c7}
+.ok{background:#e6f4ea;color:#137333;border:none;font-weight:bold;border-radius:20px;padding:8px 14px;cursor:pointer;min-width:86px}
+.no{background:#fce8e6;color:#c5221f;border:none;font-weight:bold;border-radius:20px;padding:8px 14px;cursor:pointer;min-width:86px}
+.main{width:100%;background:#1a73e8;color:#fff;border:none;padding:14px;font-size:17px;font-weight:bold;margin-top:10px;cursor:pointer}
+.line{background:#06c755;color:#fff;border:none;font-weight:bold;cursor:pointer}
+.stat{background:#f8f9fa;padding:12px;border-radius:8px;margin-bottom:10px;border-left:4px solid #1a73e8}
+.tag{display:inline-block;background:#fff3cd;color:#856404;padding:3px 8px;border-radius:6px;font-weight:bold;margin-right:6px}
+.sync-bar{text-align:center;font-size:12px;color:#666;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="box">
+  <h2>🏫 菩提同心點名與午餐主系統</h2>
+  <div class="sync-bar" id="syncTxt">🔄 正在與雲端同步最新資料...</div>
+  <div class="tabs">
+    <div class="tab active" onclick="tab('p1',this)">📋 導師點名</div>
+    <div class="tab" onclick="tab('p2',this)">📊 合併回覆總覽</div>
+    <div class="tab" onclick="tab('p3',this)">⚙️ 學員管理</div>
+  </div>
+  <div id="p1" class="page active">
+    <div style="display:flex;gap:8px;margin-bottom:12px;align-items:center">
+      <select id="cSel" onchange="onCls()" style="flex:1;font-weight:bold"></select>
+      <span id="dTxt" style="font-size:15px;font-weight:bold;color:#1a73e8;background:#e8f0fe;padding:8px 12px;border-radius:8px"></span>
+    </div>
+    <div id="lArea">⏳ 載入名單中...</div>
+    <button class="main" id="sBtn" onclick="send()">✅ 送出今日點名與午餐備註</button>
+  </div>
+  <div id="p2" class="page">
+    <div style="display:flex;gap:8px;margin-bottom:10px">
+      <button onclick="load(true)" style="flex:1;background:#e8f0fe;color:#1a73e8;border:none;font-weight:bold">🔄 重新整理</button>
+      <button onclick="cpLine()" class="line" style="flex:2">📋 複製報表傳 LINE</button>
+    </div>
+    <div id="aArea"></div>
+  </div>
+  <div id="p3" class="page">
+    <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap">
+      <select id="aCls" style="width:95px"></select>
+      <input id="aName" placeholder="求道名字" style="flex:1;min-width:90px">
+      <input id="aNote" placeholder="預設備註(選填)" style="width:120px">
+      <button onclick="addS()" style="background:#137333;color:#fff;border:none">＋新增</button>
+    </div>
+    <input id="sBox" oninput="drawM()" placeholder="🔍 搜尋學員名字或組別..." style="width:100%;margin-bottom:10px;background:#f8f9fa">
+    <div id="mArea"></div>
+    <button class="main" id="mBtn" onclick="saveS()">💾 儲存名單變更</button>
+  </div>
+</div>
+<script>
+const API = "https://google.com";
+let stus=[],logs=[],clss=[],rep="",td="",dirty=false,lastCls="";
+const opts=["要便當","少一點","多一點","不要便當"];
+function parseM(str){
+  let s=String(str||'').trim();
+  for(let i=0;i<opts.length;i++){
+    let o=opts[i];
+    if(s.indexOf(o)===0){
+      let nt=s.slice(o.length).trim();
+      if(nt.charAt(0)==='(' && nt.charAt(nt.length-1)===')') nt=nt.slice(1,-1).trim();
+      return {opt:o,note:nt};
+    }
+  }
+  return {opt:"要便當",note:s};
+}
+function tab(id,el){
+  document.querySelectorAll('.tab,.page').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById(id).classList.add('active');
+  if(id=='p2')drawA();
+  if(id=='p3')drawM();
+}
+function applyData(r){
+  stus=r.stus||[];logs=r.logs||[];clss=r.clss||[];td=r.today||new Date().toISOString().slice(0,10);
+  document.getElementById('dTxt').innerText="📅 "+td;
+  let s=document.getElementById('cSel'),cur=s.value;
+  let o=clss.map(c=>'<option value="'+c+'">'+c+'</option>').join('');
+  s.innerHTML=o;document.getElementById('aCls').innerHTML=o;
+  if(clss.indexOf(cur)!==-1)s.value=cur;
+  lastCls=s.value;
+  if(!dirty) drawL();
+  drawA();
+}
+async function load(){
+  const bar=document.getElementById('syncTxt');
+  bar.innerText="🔄 正在與雲端同步最新資料...";
+  try{
+    const res=await fetch(API);
+    const r=await res.json();
+    localStorage.setItem('puti_cache', JSON.stringify(r));
+    applyData(r);
+    bar.innerText="✅ 已同步最新資料（"+new Date().toLocaleTimeString('zh-TW',{hour12:false})+"）";
+  }catch(e){
+    bar.innerText="⚠️ 連線稍慢，顯示快取資料中";
+  }
+}
+function onCls(){
+  let s=document.getElementById('cSel');
+  if(dirty && !confirm('【'+lastCls+'】修改還沒按送出，確定要直接切換組別嗎？')){s.value=lastCls;return;}
+  lastCls=s.value;dirty=false;drawL();
+}
+function drawL(){
+  let c=document.getElementById('cSel').value;
+  let ls=stus.filter(s=>s[0]==c);
+  let tl=logs.filter(l=>l[0]==td&&l[1]==c);
+  let sent=tl.length>0;
+  document.getElementById('sBtn').innerText=sent?'🔄 儲存修改並覆蓋今日紀錄（已回報過）':'✅ 送出今日點名與午餐備註';
+  document.getElementById('lArea').innerHTML=ls.length?ls.map(s=>{
+    let o=tl.find(l=>l[2]==s[1]);
+    let no=o?o[3]=='未到':false;
+    let pm=parseM(o?o[4]:(s[2]||''));
+    let curOpt=no?"不要便當":pm.opt;
+    let selHtml='<select class="mOpt" onchange="dirty=true">'+opts.map(m=>'<option value="'+m+'"'+(curOpt==m?' selected':'')+'>'+m+'</option>').join('')+'</select>';
+    return '<div class="card'+(no?' no-row':'')+'" data-n="'+s[1]+'" data-def="'+pm.opt+'">' +
+      '<button type="button" class="'+(no?'no':'ok')+'" onclick="tog(this)">'+(no?'❌ 未到':'✅ 出席')+'</button>' +
+      '<strong style="min-width:75px;font-size:17px">'+s[1]+'</strong>' +
+      selHtml +
+      '<input class="mTxt" oninput="dirty=true" placeholder="過敏/備註" value="'+pm.note+'" style="flex:1;min-width:110px">' +
+      '</div>';
+  }).join(''):'<p style="text-align:center;color:#888">此組別目前沒有學員名字</p>';
+}
+function tog(b){
+  dirty=true;
+  let card=b.closest('.card'),sel=card.querySelector('.mOpt');
+  if(b.classList.contains('ok')){
+    b.innerText='❌ 未到';b.className='no';card.classList.add('no-row');
+    sel.value='不要便當';
+  }else{
+    b.innerText='✅ 出席';b.className='ok';card.classList.remove('no-row');
+    let def=card.dataset.def||'要便當';
+    sel.value=(def=='不要便當'?'要便當':def);
+  }
+}
+async function send(){
+  let c=document.getElementById('cSel').value;
+  let cs=document.querySelectorAll('#lArea .card');
+  if(!cs.length)return alert('無學員');
+  let rc=Array.from(cs).map(x=>{
+    let isOk=x.querySelector('button').classList.contains('ok');
+    let opt=x.querySelector('.mOpt').value,txt=x.querySelector('.mTxt').value.trim();
+    let memOpt=isOk?opt:(x.dataset.def||'要便當');
+    return {n:x.dataset.n,s:isOk?'出席':'未到',m:opt+(txt?'('+txt+')':''),mem:memOpt+(txt?'('+txt+')':'')};
+  });
+  let b=document.getElementById('sBtn');
+  b.innerText='⏳ 儲存中...';b.disabled=true;
+  try{
+    await fetch(API,{method:'POST',mode:'no-cors',body:JSON.stringify({action:'saveAtt',td:td,cls:c,rc:rc})});
+    dirty=false;
+    alert('🎉 【'+c+'】今日點名已送出成功！');
+    setTimeout(()=>load(true),1200);
+  }catch(e){
+    alert('❌ 傳送失敗，請檢查網路');
+  }
+  b.disabled=false;
+}
+function drawA(){
+  let tm=new Date().toLocaleTimeString('zh-TW',{hour12:false});
+  let tp=0,repCnt=0,h='',tx=[],noteMap={};
+  let mCnt={"要便當":0,"少一點":0,"多一點":0,"不要便當":0};
+  clss.forEach(c=>{
+    let cs=stus.filter(s=>s[0]==c);
+    let cl=logs.filter(l=>l[0]==td&&l[1]==c);
+    let ok=cl.length>0;
+    let pc=cl.filter(l=>l[3]=='出席').length;
+    let ab=cl.filter(l=>l[3]=='未到').map(l=>l[2]);
+    let clsNotes=[],clsOrder=0;
+    cl.forEach(l=>{
+      if(l[3]=='出席'){
+        let pm=parseM(l[4]);
+        mCnt[pm.opt]=(mCnt[pm.opt]||0)+1;
+        if(pm.opt!="不要便當")clsOrder++;
+        if(pm.note){
+          clsNotes.push(l[2]+'('+pm.opt+':'+pm.note+')');
+          if(!noteMap[pm.note])noteMap[pm.note]=[];
+          noteMap[pm.note].push(c+'-'+l[2]);
+        }else if(pm.opt!="要便當"){
+          clsNotes.push(l[2]+'('+pm.opt+')');
+        }
+      }
+    });
+    if(ok){tp+=pc;repCnt++;}
+    let st=ok?'✅ 已回報('+cl[0][5]+')':'⚠️ 尚未回報';
+    let at=!ok?'等待點名':(ab.length?ab.join('、'):'全員到齊');
+    let ntx=clsNotes.length?clsNotes.join('、'):'皆正常便當';
+    h+='<div class="stat"><div style="display:flex;justify-content:space-between"><strong>'+c+'</strong><span>'+st+'</span></div>' +
+       '<div>實到：<strong>'+(ok?pc:0)+'</strong> / 應到 '+cs.length+' 人（訂餐 <strong>'+clsOrder+'</strong> 個）</div>' +
+       '<div>未到：<span style="color:#c5221f;font-weight:bold">'+at+'</span></div>' +
+       '<div>🍱 特殊與備註：'+ntx+'</div></div>';
+    tx.push('【'+c+'】實到'+(ok?pc:0)+'/'+cs.length+'人(訂'+clsOrder+'個)｜未到：'+at);
+  });
+  let totOrder=mCnt["要便當"]+mCnt["少一點"]+mCnt["多一點"];
+  let mealHtml='<div style="margin-top:8px;padding:8px;background:#fff;border-radius:8px;border:1px solid #cce5ff">🍱 <strong>今日訂餐總計：共 <span style="color:#1a73e8;font-size:19px">'+totOrder+'</span> 個</strong>' +
+               '<div style="font-size:14px;margin-top:4px;color:#444">正常：<strong>'+mCnt["要便當"]+'</strong>｜少一點：<strong>'+mCnt["少一點"]+'</strong>｜多一點：<strong>'+mCnt["多一點"]+'</strong>｜出席不要便當：<strong>'+mCnt["不要便當"]+'</strong></div></div>';
+  let noteKeys=Object.keys(noteMap),noteHtml='',noteTxt='',nl=String.fromCharCode(10);
+  if(noteKeys.length>0){
+    noteHtml='<div style="margin-top:8px;padding-top:8px;border-top:1px dashed #ccc"><strong>⚠️ 過敏與特殊備註（已自動分類）：</strong>' +
+             noteKeys.map(k=>'<div style="margin-top:6px"><span class="tag">'+k+'（'+noteMap[k].length+'人）</span><span style="font-size:14px">'+noteMap[k].join('、')+'</span></div>').join('')+'</div>';
+    noteTxt=nl+'⚠️ 過敏與特殊備註：'+nl+noteKeys.map(k=>'・'+k+'（'+noteMap[k].length+'人）：'+noteMap[k].join('、')).join(nl);
+  }
+  let mealTxt=nl+'🍱 訂餐總計：共 '+totOrder+' 個（正常'+mCnt["要便當"]+'、少一點'+mCnt["少一點"]+'、多一點'+mCnt["多一點"]+'｜不要'+mCnt["不要便當"]+'）';
+  rep='📅 '+td+' 合併回覆總覽 (更新 '+tm+')'+nl+'📊 總共實到：'+tp+' / '+stus.length+' 人（已回報 '+repCnt+'/'+clss.length+' 組）'+mealTxt+noteTxt+nl+'----------'+nl+tx.join(nl);
+  document.getElementById('aArea').innerHTML=
+    '<div class="stat" style="background:#e8f0fe;border-color:#137333">' +
+    '<div style="display:flex;justify-content:space-between;margin-bottom:4px"><strong>📅 '+td+' 全校總彙整</strong><span style="font-size:13px">更新:'+tm+'</span></div>' +
+    '<div style="font-size:17px">總共實到：<strong style="color:#137333;font-size:21px">'+tp+'</strong> / 應到 '+stus.length+' 人 <span style="font-size:14px;color:#555">（已回報 '+repCnt+'/'+clss.length+' 組）</span></div>' +
+    mealHtml + noteHtml + '</div>' + h;
+}
+function cpLine(){
+  navigator.clipboard.writeText(rep).then(()=>alert('✅ 已複製今日報表！可直接去 LINE 貼上')).catch(()=>prompt('請複製：',rep));
+}
+function drawM(){
+  let q=(document.getElementById('sBox').value||'').trim();
+  document.getElementById('mArea').innerHTML=stus.map((s,i)=>{
+    if(q && s[0].indexOf(q)===-1 && s[1].indexOf(q)===-1) return '';
+    return '<div style="display:flex;gap:6px;margin-bottom:6px">' +
+      '<input value="'+s[0]+'" onchange="stus['+i+'][0]=this.value" style="width:75px">' +
+      '<input value="'+s[1]+'" onchange="stus['+i+'][1]=this.value" style="flex:1;min-width:75px">' +
+      '<input value="'+(s[2]||'')+'" placeholder="記憶午餐" onchange="stus['+i+'][2]=this.value" style="width:115px">' +
+      '<button onclick="stus.splice('+i+',1);drawM()" style="background:#fce8e6;color:#c5221f;border:none">刪</button></div>';
+  }).join('');
+}
+function addS(){
+  let c=document.getElementById('aCls').value,n=document.getElementById('aName').value.trim(),m=document.getElementById('aNote').value.trim();
+  if(!n)return alert('請輸入求道名字');
+  stus.push([c,n,m]);
+  document.getElementById('aName').value='';document.getElementById('aNote').value='';
+  drawM();
+}
+async function saveS(){
+  let b=document.getElementById('mBtn');
+  b.innerText='⏳ 儲存中...';b.disabled=true;
+  try{
+    await fetch(API,{method:'POST',mode:'no-cors',body:JSON.stringify({action:'updStus',stus:stus})});
+    alert('✅ 名單已同步更新！');
+    setTimeout(()=>load(true),1200);
+  }catch(e){
+    alert('❌ 儲存失敗');
+  }
+  b.innerText='💾 儲存名單變更';b.disabled=false;
+}
+const cached=localStorage.getItem('puti_cache');
+if(cached){ try{ applyData(JSON.parse(cached)); }catch(e){} }
+load();
+</script>
+</body>
+</html>
