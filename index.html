@@ -44,7 +44,7 @@ select,input,button{padding:9px;font-size:15px;border-radius:8px;border:1px soli
   </div>
   <div id="p2" class="page">
     <div style="display:flex;gap:8px;margin-bottom:10px">
-      <button onclick="load(true)" style="flex:1;background:#e8f0fe;color:#1a73e8;border:none;font-weight:bold">🔄 重新整理</button>
+      <button onclick="load()" style="flex:1;background:#e8f0fe;color:#1a73e8;border:none;font-weight:bold">🔄 重新整理</button>
       <button onclick="cpLine()" class="line" style="flex:2">📋 複製報表傳 LINE</button>
     </div>
     <div id="aArea"></div>
@@ -62,7 +62,7 @@ select,input,button{padding:9px;font-size:15px;border-radius:8px;border:1px soli
   </div>
 </div>
 <script>
-const API = "https://google.com";
+const API = "https://script.google.com/macros/s/AKfycbwdgCcRKMxpo0XuY4WfkZw7LgUgYKeMNuviL8ExYj8SyJz4J7cy3_5MtKiqq82bBcpKdw/exec";
 let stus=[],logs=[],clss=[],rep="",td="",dirty=false,lastCls="";
 const opts=["要便當","少一點","多一點","不要便當"];
 function parseM(str){
@@ -161,7 +161,7 @@ async function send(){
     await fetch(API,{method:'POST',mode:'no-cors',body:JSON.stringify({action:'saveAtt',td:td,cls:c,rc:rc})});
     dirty=false;
     alert('🎉 【'+c+'】今日點名已送出成功！');
-    setTimeout(()=>load(true),1200);
+    setTimeout(()=>load(),1200);
   }catch(e){
     alert('❌ 傳送失敗，請檢查網路');
   }
@@ -246,7 +246,7 @@ async function saveS(){
   try{
     await fetch(API,{method:'POST',mode:'no-cors',body:JSON.stringify({action:'updStus',stus:stus})});
     alert('✅ 名單已同步更新！');
-    setTimeout(()=>load(true),1200);
+    setTimeout(()=>load(),1200);
   }catch(e){
     alert('❌ 儲存失敗');
   }
