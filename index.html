@@ -56,8 +56,9 @@ table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
 th{background:#f6f7f3;color:#555;padding:10px 8px;border-bottom:1px solid #e5e7e0}
 td{padding:11px 8px;border-bottom:1px solid #f0f1ec}
 .tag{display:inline-block;background:#fbf3ed;color:#b56938;border:1px solid #f0decb;padding:3px 8px;border-radius:6px;font-weight:bold;margin-right:6px}
-.mgr-row{display:flex;gap:5px;align-items:center;padding:8px 0;border-bottom:1px solid #f0f1ec;flex-wrap:wrap}
+.mgr-row{display:flex;gap:4px;align-items:center;padding:8px 0;border-bottom:1px solid #f0f1ec;flex-wrap:wrap}
 .fam-pill{font-size:12px;background:#f3eef8;color:#6b4c9a;padding:2px 7px;border-radius:6px;font-weight:bold}
+.mv-btn{background:#f0f2ed;border:1px solid #dcded8;color:#444;padding:5px 8px;border-radius:8px;font-size:13px;cursor:pointer}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99;padding:16px;overflow-y:auto;align-items:center;justify-content:center}
 .modal.show{display:flex}
 .modal-box{background:#fff;border-radius:16px;padding:16px;max-width:480px;width:100%;text-align:center}
@@ -67,7 +68,7 @@ td{padding:11px 8px;border-bottom:1px solid #f0f1ec}
 <body>
 <div class="box">
   <h2>🏫 菩提同心點名與午餐主系統</h2>
-  <div style="text-align:center"><div class="sync-bar" id="syncTxt">🔄 正在與雲端同步最新資料...</div></div>
+  <div style="text-align:center"><div class="sync-bar" id="syncTxt">⚡ 極速模式就緒</div></div>
   <div class="tabs">
     <div class="tab active" onclick="tab('p1',this)">📋 點名</div>
     <div class="tab" onclick="tab('p2',this)">📊 統計回覆</div>
@@ -180,15 +181,15 @@ function applyData(r){
 }
 async function load(){
   const bar=document.getElementById('syncTxt');
-  bar.innerText="🔄 正在與雲端同步最新資料...";
+  bar.innerText="🔄 背景同步最新資料中...";
   try{
     const res=await fetch(API);
     const r=await res.json();
     localStorage.setItem('puti_cache', JSON.stringify(r));
     applyData(r);
-    bar.innerText="✅ 已同步最新資料（"+new Date().toLocaleTimeString('zh-TW',{hour12:false})+"）";
+    bar.innerText="⚡ 已同步最新（"+new Date().toLocaleTimeString('zh-TW',{hour12:false})+"）";
   }catch(e){
-    bar.innerText="⚠️ 連線稍慢，顯示快取資料中";
+    bar.innerText="⚡ 本機極速快取運作中";
   }
 }
 function onCls(){
@@ -252,13 +253,13 @@ function renderCard(s,tl,showCls){
   let care=(s[3]||'').trim(),fid=(s[4]||'').trim();
   let careTag=care?'<span class="care-badge">關心:'+care+'</span>':'';
   let pillsHtml=opts.map(m=>'<button type="button" class="pill'+(curOpt===m?' on-'+m:'')+'" onclick="pickMeal(this,\''+m+'\')">'+m+'</button>').join('');
-  return '<div class="'+cardCls+'" data-cls="'+s[0]+'" data-n="'+s[1]+'" data-care="'+care+'" data-fid="'+fid+'" data-st="'+st+'" data-meal="'+(curOpt||'要便當')+'">' +
+  return '<div class="'+cardCls+'" data-cls="'+s[0]+'" data-n="'+s[1]+'" data-care="'+care+'" data-fid="'+fid+'" data-st="'+st+'" data-meal="'+(curOpt||'要便當')+'" data-touched="0">' +
     '<div class="row1">' +
       '<button type="button" class="'+btnCls+'" onclick="tog(this)">'+btnTxt+'</button>' +
       clsTag + '<strong>'+s[1]+'</strong>' + careTag +
       '<div class="pills">'+pillsHtml+'</div>' +
     '</div>' +
-    '<div class="row2"><input class="mTxt" oninput="dirty=true" placeholder="過敏/備註（選客製化請填寫需求）" value="'+pm.note+'"></div>' +
+    '<div class="row2"><input class="mTxt" oninput="dirty=true;this.closest(\'.card\').dataset.touched=\'1\'" placeholder="過敏/備註（選客製化請填寫需求）" value="'+pm.note+'"></div>' +
   '</div>';
 }
 function drawL(){
@@ -266,7 +267,7 @@ function drawL(){
   let ls=(c==='ALL')?stus:stus.filter(s=>s[0]==c);
   let tl=(c==='ALL')?logs.filter(l=>l[0]==td):logs.filter(l=>l[0]==td&&l[1]==c);
   document.getElementById('allOkBtn').style.display=(c==='ALL')?'none':'inline-block';
-  document.getElementById('sBtn').innerText=(c==='ALL')?'✅ 送出今日全校點名與午餐備註':(tl.length>0?'🔄 儲存修改並覆蓋今日紀錄（已回報過）':'✅ 送出今日點名與午餐備註');
+  document.getElementById('sBtn').innerText=(c==='ALL')?'✅ 送出本次勾選的報到紀錄':(tl.length>0?'🔄 儲存修改並覆蓋今日紀錄（已回報過）':'✅ 送出今日點名與午餐備註');
   if(!ls.length){ document.getElementById('lArea').innerHTML='<div class="panel" style="text-align:center;color:#888">目前沒有學員名字</div>'; return; }
   let famMap={},famOrder=[],inds=[];
   ls.forEach(s=>{
@@ -291,6 +292,7 @@ function drawL(){
 function setCardState(card,st){
   let b=card.querySelector('.row1 button');
   card.dataset.st=st;
+  card.dataset.touched='1';
   if(st==='ok'){
     b.className='ok';b.innerText='✅ 出席';card.className='card is-ok';
     card.dataset.meal='要便當';
@@ -326,41 +328,58 @@ function pickMeal(btn,m){
   dirty=true;
   let card=btn.closest('.card');
   if(card.dataset.st==='blank' && m!=='不要便當') setCardState(card,'ok');
+  else card.dataset.touched='1';
   card.dataset.meal=m;
   card.querySelectorAll('.pill').forEach(p=>p.className='pill'+(p.innerText===m?' on-'+m:''));
   if(m==='客製化') card.querySelector('.mTxt').focus();
   filterCards();
 }
-async function send(){
+function send(){
+  let c=document.getElementById('cSel').value;
   let cs=Array.from(document.querySelectorAll('#lArea .card'));
   if(!cs.length)return alert('無學員');
-  let okCnt=0,byCls={};
-  cs.forEach(x=>{
-    let cls=x.dataset.cls;
-    if(!byCls[cls]) byCls[cls]=[];
+  let isAllMode=(c==='ALL');
+  let targetCards=isAllMode?cs.filter(x=>x.dataset.touched==='1' && x.dataset.st!=='blank'):cs;
+  if(isAllMode && !targetCards.length) return alert('請先點選本次來報到的學員（設為「✅ 出席」或「❌ 未到」）再按送出！');
+
+  let okCnt=0,rc=[];
+  targetCards.forEach(x=>{
     let isOk=x.dataset.st==='ok';
     if(isOk) okCnt++;
     let opt=isOk?x.dataset.meal:'不要便當';
     let txt=x.querySelector('.mTxt').value.trim();
-    byCls[cls].push({n:x.dataset.n,s:isOk?'出席':'未到',m:opt+(txt?'('+txt+')':''),noteOnly:txt,care:x.dataset.care||''});
+    rc.push({cls:x.dataset.cls,n:x.dataset.n,s:isOk?'出席':'未到',m:opt+(txt?'('+txt+')':''),noteOnly:txt,care:x.dataset.care||''});
   });
+
   let nl=String.fromCharCode(10);
-  if(!confirm('確定送出今日點名嗎？'+nl+'✅ 出席：'+okCnt+' 人'+nl+'❌ 未到（含未點名）：'+(cs.length-okCnt)+' 人')) return;
-  let b=document.getElementById('sBtn');
-  b.innerText='⏳ 儲存中...';b.disabled=true;
-  try{
-    let clsKeys=Object.keys(byCls);
-    for(let i=0;i<clsKeys.length;i++){
-      let k=clsKeys[i];
-      await fetch(API,{method:'POST',mode:'no-cors',body:JSON.stringify({action:'saveAtt',td:td,cls:k,rc:byCls[k]})});
-    }
-    dirty=false;
-    alert('🎉 今日點名已送出成功！（出席 '+okCnt+' 人，未到 '+(cs.length-okCnt)+' 人）');
-    setTimeout(()=>load(),1500);
-  }catch(e){
-    alert('❌ 傳送失敗，請檢查網路');
+  let msg=isAllMode
+    ?('確定送出這 '+rc.length+' 位的報到紀錄嗎？'+nl+'✅ 出席：'+okCnt+' 人'+(rc.length-okCnt>0?nl+'❌ 未到：'+(rc.length-okCnt)+' 人':''))
+    :('確定送出【'+c+'】今日點名嗎？'+nl+'✅ 出席：'+okCnt+' 人'+nl+'❌ 未到（含未點名）：'+(rc.length-okCnt)+' 人');
+  if(!confirm(msg)) return;
+
+  // 樂觀極速更新本機資料（0.01秒完成，不鎖畫面）
+  let nowStr=new Date().toLocaleTimeString('zh-TW',{hour12:false});
+  if(!isAllMode) logs=logs.filter(l=>!(l[0]==td && l[1]==c));
+  else{
+    let updKeys=new Set(rc.map(r=>r.cls+'|'+r.n));
+    logs=logs.filter(l=>!(l[0]==td && updKeys.has(l[1]+'|'+l[2])));
   }
-  b.disabled=false;
+  rc.forEach(r=>{
+    logs.push([td,r.cls,r.n,r.s,r.m,nowStr,r.care]);
+    let sObj=stus.find(s=>s[0]==r.cls && s[1]==r.n);
+    if(sObj) sObj[2]=r.noteOnly;
+  });
+  localStorage.setItem('puti_cache', JSON.stringify({today:td,clss:clss,stus:stus,logs:logs}));
+  dirty=false;
+  drawL();
+  drawA();
+
+  const bar=document.getElementById('syncTxt');
+  bar.innerText="⏳ 背景極速儲存中...";
+  fetch(API,{method:'POST',mode:'no-cors',body:JSON.stringify({action:'saveBatch',td:td,rc:rc,replaceCls:isAllMode?'':c})})
+    .then(()=>{ bar.innerText="⚡ 已極速同步雲端（"+nowStr+"）"; })
+    .catch(()=>{ bar.innerText="⚠️ 網路不穩，已暫存本機"; });
+  alert('⚡ 已極速記錄完成！（本次送出 '+rc.length+' 人）');
 }
 function drawA(){
   let selD=document.getElementById('repDateSel').value||td;
@@ -510,13 +529,21 @@ function drawM(){
     let fTag=fid?'<span class="fam-pill">👨‍👩‍👧‍👦 家族</span>':'';
     return '<div class="mgr-row">' +
       '<input type="checkbox" class="fchk" data-idx="'+i+'" style="width:20px;height:20px">' +
-      '<input value="'+s[0]+'" onchange="stus['+i+'][0]=this.value" style="width:65px;background:#f8f9f6">' +
-      '<input value="'+care+'" placeholder="關心人" onchange="stus['+i+'][3]=this.value" style="width:80px;background:#f8f9f6">' +
+      '<button type="button" class="mv-btn" onclick="mvS('+i+',-1)">⬆️</button>' +
+      '<button type="button" class="mv-btn" onclick="mvS('+i+',1)">⬇️</button>' +
+      '<input value="'+s[0]+'" onchange="stus['+i+'][0]=this.value" style="width:62px;background:#f8f9f6">' +
+      '<input value="'+care+'" placeholder="關心人" onchange="stus['+i+'][3]=this.value" style="width:76px;background:#f8f9f6">' +
       '<input value="'+s[1]+'" onchange="stus['+i+'][1]=this.value" style="flex:1;min-width:80px;background:#f8f9f6">' +
       fTag +
-      '<input value="'+(s[2]||'')+'" placeholder="固定備註" onchange="stus['+i+'][2]=this.value" style="width:90px;background:#f8f9f6">' +
+      '<input value="'+(s[2]||'')+'" placeholder="固定備註" onchange="stus['+i+'][2]=this.value" style="width:86px;background:#f8f9f6">' +
       '<button onclick="stus.splice('+i+',1);drawM()" style="background:#fdf3f3;color:#c94a4a;border:1px solid #f3d4d4">刪</button></div>';
   }).join('');
+}
+function mvS(i,dir){
+  let j=i+dir;
+  if(j<0 || j>=stus.length) return;
+  let tmp=stus[i]; stus[i]=stus[j]; stus[j]=tmp;
+  drawM();
 }
 function bindFam(){
   let chks=Array.from(document.querySelectorAll('.fchk:checked'));
@@ -544,17 +571,16 @@ function addS(){
   document.getElementById('aCare').value='';document.getElementById('aName').value='';document.getElementById('aNote').value='';
   drawM();
 }
-async function saveS(){
-  let b=document.getElementById('mBtn');
-  b.innerText='⏳ 儲存中...';b.disabled=true;
-  try{
-    await fetch(API,{method:'POST',mode:'no-cors',body:JSON.stringify({action:'updStus',stus:stus})});
-    alert('✅ 名單與家族設定已同步更新！');
-    setTimeout(()=>load(),1200);
-  }catch(e){
-    alert('❌ 儲存失敗');
-  }
-  b.innerText='💾 儲存名單變更';b.disabled=false;
+function saveS(){
+  localStorage.setItem('puti_cache', JSON.stringify({today:td,clss:clss,stus:stus,logs:logs}));
+  drawL();
+  drawA();
+  const bar=document.getElementById('syncTxt');
+  bar.innerText="⏳ 背景極速儲存名單中...";
+  fetch(API,{method:'POST',mode:'no-cors',body:JSON.stringify({action:'updStus',stus:stus})})
+    .then(()=>{ bar.innerText="⚡ 名單與順序已極速同步！"; })
+    .catch(()=>{ bar.innerText="⚠️ 網路不穩，已暫存本機"; });
+  alert('⚡ 名單與上下順序已極速儲存完成！');
 }
 const cached=localStorage.getItem('puti_cache');
 if(cached){ try{ applyData(JSON.parse(cached)); }catch(e){} }
