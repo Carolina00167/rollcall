@@ -14,22 +14,28 @@ h2{text-align:center;color:#24332c;margin:4px 0 10px;font-size:20px}
 .tab{flex:1;padding:11px 4px;text-align:center;background:#fff;border:1px solid #e2e5df;color:#4a5550;border-radius:12px;font-weight:bold;cursor:pointer;touch-action:manipulation;box-shadow:0 1px 2px rgba(0,0,0,.03)}
 .tab.active{background:#346e57;color:#fff;border-color:#346e57}
 .page{display:none}.page.active{display:block}
-.panel{background:#fff;border-radius:16px;padding:16px;border:1px solid #e5e7e0;box-shadow:0 2px 8px rgba(0,0,0,.04);margin-bottom:12px}
+.panel{background:#fff;border-radius:16px;padding:14px;border:1px solid #e5e7e0;box-shadow:0 2px 8px rgba(0,0,0,.04);margin-bottom:12px}
 select,input,button{padding:9px;font-size:15px;border-radius:10px;border:1px solid #dcded8;touch-action:manipulation}
-.card{background:#fff;border:1px solid #e5e7e0;border-radius:14px;padding:13px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.03)}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid #f0f1ec;align-items:center}
+.fchip{border:1px solid #dcded8;background:#f7f8f5;color:#555;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold;cursor:pointer}
+.fchip.active{background:#346e57;color:#fff;border-color:#346e57}
+.card{background:#fff;border:1px solid #e5e7e0;border-radius:14px;padding:13px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.03);transition:all .15s}
+.card.is-ok{border-color:#b8d8c8;background:#fafdfb}
 .card.no-row{background:#fdf7f7;border-color:#f2d6d6}
-.row1{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.row1 strong{font-size:16px;color:#222;min-width:110px;margin-right:auto}
+.row1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cls-badge{font-size:12px;background:#eef2e6;color:#346e57;padding:3px 8px;border-radius:6px;font-weight:bold}
+.row1 strong{font-size:16px;color:#222;min-width:95px;margin-right:auto}
 .pills{display:flex;gap:6px;flex-wrap:wrap}
-.pill{border:1px solid #e2e5df;background:#f7f8f5;color:#555;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold;cursor:pointer}
+.pill{border:1px solid #e2e5df;background:#f7f8f5;color:#555;padding:6px 13px;border-radius:20px;font-size:13px;font-weight:bold;cursor:pointer}
 .pill.on-要便當{background:#346e57;color:#fff;border-color:#346e57}
-.pill.on-少一點{background:#52829e;color:#fff;border-color:#52829e}
-.pill.on-多一點{background:#c87d4b;color:#fff;border-color:#c87d4b}
 .pill.on-不要便當{background:#7d8582;color:#fff;border-color:#7d8582}
+.pill.on-客製化{background:#c87d4b;color:#fff;border-color:#c87d4b}
 .row2{margin-top:9px}
 .card .mTxt{width:100%;background:#f8f9f6;border:1px solid #eceee8;font-size:14px}
-.ok{background:#346e57;color:#fff;border:none;font-weight:bold;border-radius:20px;padding:7px 14px;cursor:pointer;min-width:82px}
-.no{background:#c94a4a;color:#fff;border:none;font-weight:bold;border-radius:20px;padding:7px 14px;cursor:pointer;min-width:82px}
+.blank{background:#f0f2ed;color:#555;border:1px solid #d5d8d0;font-weight:bold;border-radius:20px;padding:7px 14px;cursor:pointer;min-width:94px}
+.ok{background:#346e57;color:#fff;border:none;font-weight:bold;border-radius:20px;padding:7px 14px;cursor:pointer;min-width:94px}
+.no{background:#c94a4a;color:#fff;border:none;font-weight:bold;border-radius:20px;padding:7px 14px;cursor:pointer;min-width:94px}
+.btn-all{background:#fff;border:1px solid #d5d8d0;color:#346e57;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold;cursor:pointer;margin-left:auto}
 .main{width:100%;background:#346e57;color:#fff;border:none;padding:14px;font-size:17px;font-weight:bold;margin-top:6px;cursor:pointer;border-radius:14px}
 .line{background:#06c755;color:#fff;border:none;font-weight:bold;cursor:pointer;border-radius:12px}
 .grid4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
@@ -38,8 +44,8 @@ select,input,button{padding:9px;font-size:15px;border-radius:10px;border:1px sol
 .kbox .kn{font-size:25px;font-weight:800}.kbox .kn span{font-size:14px;font-weight:normal;margin-left:3px}
 .kb1{background:#f7f5f0}.kb1 .kn{color:#2c3531}
 .kb2{background:#eef5f0;border-color:#d4e6da}.kb2 .kn{color:#346e57}
-.kb3{background:#eff5f9;border-color:#d4e4ee}.kb3 .kn{color:#52829e}
-.kb4{background:#fbf3ed;border-color:#f0decb}.kb4 .kn{color:#c87d4b}
+.kb3{background:#fbf3ed;border-color:#f0decb}.kb3 .kn{color:#c87d4b}
+.kb4{background:#f3f4f2;border-color:#e0e2de}.kb4 .kn{color:#666}
 .tbl-box{overflow-x:auto;margin-top:10px}
 table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
 th{background:#f6f7f3;color:#555;padding:10px 8px;border-bottom:1px solid #e5e7e0}
@@ -53,22 +59,33 @@ td{padding:11px 8px;border-bottom:1px solid #f0f1ec}
   <h2>🏫 菩提同心點名與午餐主系統</h2>
   <div style="text-align:center"><div class="sync-bar" id="syncTxt">🔄 正在與雲端同步最新資料...</div></div>
   <div class="tabs">
-    <div class="tab active" onclick="tab('p1',this)">📋 導師點名</div>
-    <div class="tab" onclick="tab('p2',this)">📊 合併回覆總覽</div>
+    <div class="tab active" onclick="tab('p1',this)">📋 點名</div>
+    <div class="tab" onclick="tab('p2',this)">📊 統計回覆</div>
     <div class="tab" onclick="tab('p3',this)">⚙️ 學員管理</div>
   </div>
   <div id="p1" class="page active">
-    <div class="panel" style="padding:12px">
-      <div style="display:flex;gap:8px;align-items:center">
+    <div class="panel">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
         <select id="cSel" onchange="onCls()" style="flex:1;font-weight:bold;background:#f8f9f6;color:#24332c"></select>
         <span id="dTxt" style="font-size:14px;font-weight:bold;color:#346e57;background:#eef5f0;border:1px solid #d4e6da;padding:8px 12px;border-radius:10px"></span>
+      </div>
+      <div style="display:flex;gap:6px">
+        <input id="qBox" oninput="filterCards()" placeholder="🔍 搜尋名字/家人（可用空白鍵一次搜多人）" style="flex:1;background:#f8f9f6">
+        <button type="button" onclick="document.getElementById('qBox').value='';filterCards()" style="background:#f0f2ed;color:#555;border:none;padding:0 12px">清除</button>
+      </div>
+      <div class="filter-row">
+        <button type="button" class="fchip active" id="f_all" onclick="setF('all',this)">全部名單</button>
+        <button type="button" class="fchip" id="f_blank" onclick="setF('blank',this)">⬜ 還未點名</button>
+        <button type="button" class="fchip" id="f_ok" onclick="setF('ok',this)">✅ 已出席</button>
+        <button type="button" class="btn-all" id="allOkBtn" onclick="allOk()">✓ 全部設為出席</button>
       </div>
     </div>
     <div id="lArea">⏳ 載入名單中...</div>
     <button class="main" id="sBtn" onclick="send()">✅ 送出今日點名與午餐備註</button>
   </div>
   <div id="p2" class="page">
-    <div style="display:flex;gap:8px;margin-bottom:12px">
+    <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+      <select id="repDateSel" onchange="drawA()" style="font-weight:bold;background:#fff;color:#24332c"></select>
       <button onclick="load()" style="flex:1;background:#eef5f0;color:#346e57;border:1px solid #d4e6da;font-weight:bold">🔄 重新整理</button>
       <button onclick="cpLine()" class="line" style="flex:2">📋 複製報表傳 LINE</button>
     </div>
@@ -90,10 +107,16 @@ td{padding:11px 8px;border-bottom:1px solid #f0f1ec}
 </div>
 <script>
 const API = "https://google.com";
-let stus=[],logs=[],clss=[],rep="",td="",dirty=false,lastCls="";
-const opts=["要便當","少一點","多一點","不要便當"];
+let stus=[],logs=[],clss=[],rep="",td="",dirty=false,lastCls="ALL",curFilter="all";
+const opts=["要便當","不要便當","客製化"];
 function parseM(str){
   let s=String(str||'').trim();
+  if(s.indexOf("少一點")===0 || s.indexOf("多一點")===0){
+    let nt=s.slice(3).trim();
+    if(nt.charAt(0)==='(' && nt.charAt(nt.length-1)===')') nt=nt.slice(1,-1).trim();
+    let oldTag=s.slice(0,3);
+    return {opt:"客製化",note:nt?(oldTag+'、'+nt):oldTag};
+  }
   for(let i=0;i<opts.length;i++){
     let o=opts[i];
     if(s.indexOf(o)===0){
@@ -114,11 +137,18 @@ function tab(id,el){
 function applyData(r){
   stus=r.stus||[];logs=r.logs||[];clss=r.clss||[];td=r.today||new Date().toISOString().slice(0,10);
   document.getElementById('dTxt').innerText="📅 "+td;
-  let s=document.getElementById('cSel'),cur=s.value;
-  let o=clss.map(c=>'<option value="'+c+'">'+c+'</option>').join('');
-  s.innerHTML=o;document.getElementById('aCls').innerHTML=o;
-  if(clss.indexOf(cur)!==-1)s.value=cur;
+  let s=document.getElementById('cSel'),cur=s.value||'ALL';
+  let o='<option value="ALL">🌐 全部組別（'+stus.length+'人）</option>'+clss.map(c=>'<option value="'+c+'">'+c+'</option>').join('');
+  s.innerHTML=o;
+  document.getElementById('aCls').innerHTML=clss.map(c=>'<option value="'+c+'">'+c+'</option>').join('');
+  if(cur==='ALL' || clss.indexOf(cur)!==-1) s.value=cur;
   lastCls=s.value;
+  let dSel=document.getElementById('repDateSel'),curD=dSel.value||td;
+  let dSet=new Set([td]);
+  logs.forEach(l=>{ if(l[0]) dSet.add(l[0]); });
+  let dArr=Array.from(dSet).sort().reverse();
+  dSel.innerHTML=dArr.map(d=>'<option value="'+d+'">📅 '+d+(d===td?' (今日)':'')+'</option>').join('');
+  if(dSet.has(curD)) dSel.value=curD;
   if(!dirty) drawL();
   drawA();
 }
@@ -137,100 +167,165 @@ async function load(){
 }
 function onCls(){
   let s=document.getElementById('cSel');
-  if(dirty && !confirm('【'+lastCls+'】修改還沒按送出，確定要直接切換組別嗎？')){s.value=lastCls;return;}
+  if(dirty && !confirm('剛剛修改的點名還沒按送出，確定要直接切換組別嗎？')){s.value=lastCls;return;}
   lastCls=s.value;dirty=false;drawL();
+}
+function setF(f,el){
+  curFilter=f;
+  document.querySelectorAll('.fchip').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
+  filterCards();
+}
+function filterCards(){
+  let rawQ=(document.getElementById('qBox').value||'').trim();
+  let terms=rawQ?rawQ.split(/\s+/):[];
+  let blankCnt=0,okCnt=0,allCnt=0;
+  document.querySelectorAll('#lArea .card').forEach(card=>{
+    allCnt++;
+    let st=card.dataset.st;
+    if(st==='blank') blankCnt++;
+    if(st==='ok') okCnt++;
+    let name=card.dataset.n,cls=card.dataset.cls;
+    let matchQ=!terms.length || terms.some(t=>name.indexOf(t)!==-1 || cls.indexOf(t)!==-1);
+    let matchF=(curFilter==='all') || (curFilter==='blank' && st==='blank') || (curFilter==='ok' && st==='ok');
+    card.style.display=(matchQ && matchF)?'':'none';
+  });
+  document.getElementById('f_all').innerText='全部名單 ('+allCnt+')';
+  document.getElementById('f_blank').innerText='⬜ 還未點名 ('+blankCnt+')';
+  document.getElementById('f_ok').innerText='✅ 已出席 ('+okCnt+')';
 }
 function drawL(){
   let c=document.getElementById('cSel').value;
-  let ls=stus.filter(s=>s[0]==c);
-  let tl=logs.filter(l=>l[0]==td&&l[1]==c);
-  let sent=tl.length>0;
-  document.getElementById('sBtn').innerText=sent?'🔄 儲存修改並覆蓋今日紀錄（已回報過）':'✅ 送出今日點名與午餐備註';
+  let ls=(c==='ALL')?stus:stus.filter(s=>s[0]==c);
+  let tl=(c==='ALL')?logs.filter(l=>l[0]==td):logs.filter(l=>l[0]==td&&l[1]==c);
+  document.getElementById('allOkBtn').style.display=(c==='ALL')?'none':'inline-block';
+  document.getElementById('sBtn').innerText=(c==='ALL')?'✅ 送出今日全校點名與午餐備註':(tl.length>0?'🔄 儲存修改並覆蓋今日紀錄（已回報過）':'✅ 送出今日點名與午餐備註');
   document.getElementById('lArea').innerHTML=ls.length?ls.map(s=>{
-    let o=tl.find(l=>l[2]==s[1]);
-    let no=o?o[3]=='未到':false;
+    let o=tl.find(l=>l[1]==s[0] && l[2]==s[1]);
+    let st=o?(o[3]=='出席'?'ok':'no'):'blank';
     let pm=parseM(o?o[4]:(s[2]||''));
-    let curOpt=no?"不要便當":pm.opt;
+    let curOpt=st==='ok'?pm.opt:(st==='no'?'不要便當':'');
+    let btnCls=st==='ok'?'ok':(st==='no'?'no':'blank');
+    let btnTxt=st==='ok'?'✅ 出席':(st==='no'?'❌ 未到':'⬜ 未點名');
+    let cardCls=st==='ok'?'card is-ok':(st==='no'?'card no-row':'card');
+    let clsTag=(c==='ALL')?'<span class="cls-badge">'+s[0]+'</span>':'';
     let pillsHtml=opts.map(m=>'<button type="button" class="pill'+(curOpt===m?' on-'+m:'')+'" onclick="pickMeal(this,\''+m+'\')">'+m+'</button>').join('');
-    return '<div class="card'+(no?' no-row':'')+'" data-n="'+s[1]+'" data-meal="'+curOpt+'" data-def="'+pm.opt+'">' +
+    return '<div class="'+cardCls+'" data-cls="'+s[0]+'" data-n="'+s[1]+'" data-st="'+st+'" data-meal="'+(curOpt||pm.opt)+'" data-def="'+pm.opt+'">' +
       '<div class="row1">' +
-        '<button type="button" class="'+(no?'no':'ok')+'" onclick="tog(this)">'+(no?'❌ 未到':'✅ 出席')+'</button>' +
+        '<button type="button" class="'+btnCls+'" onclick="tog(this)">'+btnTxt+'</button>' +
+        clsTag +
         '<strong>'+s[1]+'</strong>' +
         '<div class="pills">'+pillsHtml+'</div>' +
       '</div>' +
       '<div class="row2">' +
-        '<input class="mTxt" oninput="dirty=true" placeholder="過敏/備註" value="'+pm.note+'">' +
+        '<input class="mTxt" oninput="dirty=true" placeholder="過敏/備註（選客製化請填寫需求）" value="'+pm.note+'">' +
       '</div>' +
       '</div>';
-  }).join(''):'<div class="panel" style="text-align:center;color:#888">此組別目前沒有學員名字</div>';
+  }).join(''):'<div class="panel" style="text-align:center;color:#888">目前沒有學員名字</div>';
+  filterCards();
 }
-function pickMeal(btn,m){
-  dirty=true;
-  let card=btn.closest('.card');
-  card.dataset.meal=m;
-  card.querySelectorAll('.pill').forEach(p=>p.className='pill'+(p.innerText===m?' on-'+m:''));
-}
-function tog(b){
-  dirty=true;
-  let card=b.closest('.card');
-  if(b.classList.contains('ok')){
-    b.innerText='❌ 未到';b.className='no';card.classList.add('no-row');
-    card.dataset.meal='不要便當';
-    card.querySelectorAll('.pill').forEach(p=>p.className='pill'+(p.innerText==='不要便當'?' on-不要便當':''));
-  }else{
-    b.innerText='✅ 出席';b.className='ok';card.classList.remove('no-row');
+function setCardState(card,st){
+  let b=card.querySelector('.row1 button');
+  card.dataset.st=st;
+  if(st==='ok'){
+    b.className='ok';b.innerText='✅ 出席';card.className='card is-ok';
     let def=card.dataset.def||'要便當';
     let target=(def==='不要便當'?'要便當':def);
     card.dataset.meal=target;
     card.querySelectorAll('.pill').forEach(p=>p.className='pill'+(p.innerText===target?' on-'+target:''));
+  }else if(st==='no'){
+    b.className='no';b.innerText='❌ 未到';card.className='card no-row';
+    card.dataset.meal='不要便當';
+    card.querySelectorAll('.pill').forEach(p=>p.className='pill'+(p.innerText==='不要便當'?' on-不要便當':''));
+  }else{
+    b.className='blank';b.innerText='⬜ 未點名';card.className='card';
+    card.querySelectorAll('.pill').forEach(p=>p.className='pill');
   }
 }
+function tog(b){
+  dirty=true;
+  let card=b.closest('.card'),cur=card.dataset.st;
+  if(cur==='blank') setCardState(card,'ok');
+  else if(cur==='ok') setCardState(card,'no');
+  else setCardState(card,'blank');
+  filterCards();
+}
+function allOk(){
+  dirty=true;
+  document.querySelectorAll('#lArea .card').forEach(card=>setCardState(card,'ok'));
+  filterCards();
+}
+function pickMeal(btn,m){
+  dirty=true;
+  let card=btn.closest('.card');
+  if(card.dataset.st==='blank' && m!=='不要便當'){
+    setCardState(card,'ok');
+  }
+  card.dataset.meal=m;
+  card.querySelectorAll('.pill').forEach(p=>p.className='pill'+(p.innerText===m?' on-'+m:''));
+  if(m==='客製化') card.querySelector('.mTxt').focus();
+  filterCards();
+}
 async function send(){
-  let c=document.getElementById('cSel').value;
-  let cs=document.querySelectorAll('#lArea .card');
+  let cs=Array.from(document.querySelectorAll('#lArea .card'));
   if(!cs.length)return alert('無學員');
-  let rc=Array.from(cs).map(x=>{
-    let isOk=x.querySelector('button').classList.contains('ok');
-    let opt=x.dataset.meal,txt=x.querySelector('.mTxt').value.trim();
+  let okCnt=0,byCls={};
+  cs.forEach(x=>{
+    let cls=x.dataset.cls;
+    if(!byCls[cls]) byCls[cls]=[];
+    let isOk=x.dataset.st==='ok';
+    if(isOk) okCnt++;
+    let opt=isOk?x.dataset.meal:'不要便當';
+    let txt=x.querySelector('.mTxt').value.trim();
     let memOpt=isOk?opt:(x.dataset.def||'要便當');
-    return {n:x.dataset.n,s:isOk?'出席':'未到',m:opt+(txt?'('+txt+')':''),mem:memOpt+(txt?'('+txt+')':'')};
+    byCls[cls].push({n:x.dataset.n,s:isOk?'出席':'未到',m:opt+(txt?'('+txt+')':''),mem:memOpt+(txt?'('+txt+')':'')});
   });
+  let nl=String.fromCharCode(10);
+  if(!confirm('確定送出今日點名嗎？'+nl+'✅ 出席：'+okCnt+' 人'+nl+'❌ 未到（含未點名）：'+(cs.length-okCnt)+' 人')) return;
   let b=document.getElementById('sBtn');
   b.innerText='⏳ 儲存中...';b.disabled=true;
   try{
-    await fetch(API,{method:'POST',mode:'no-cors',body:JSON.stringify({action:'saveAtt',td:td,cls:c,rc:rc})});
+    let clsKeys=Object.keys(byCls);
+    for(let i=0;i<clsKeys.length;i++){
+      let k=clsKeys[i];
+      await fetch(API,{method:'POST',mode:'no-cors',body:JSON.stringify({action:'saveAtt',td:td,cls:k,rc:byCls[k]})});
+    }
     dirty=false;
-    alert('🎉 【'+c+'】今日點名已送出成功！');
-    setTimeout(()=>load(),1200);
+    alert('🎉 今日點名已送出成功！（出席 '+okCnt+' 人，未到 '+(cs.length-okCnt)+' 人）');
+    setTimeout(()=>load(),1500);
   }catch(e){
     alert('❌ 傳送失敗，請檢查網路');
   }
   b.disabled=false;
 }
 function drawA(){
+  let selD=document.getElementById('repDateSel').value||td;
   let tm=new Date().toLocaleTimeString('zh-TW',{hour12:false});
-  let tp=0,repCnt=0,rows='',tx=[],noteMap={};
-  let mCnt={"要便當":0,"少一點":0,"多一點":0,"不要便當":0};
+  let tp=0,repCnt=0,rows='',tx=[],noteMap={},customList=[],unrep=[];
+  let mCnt={"要便當":0,"不要便當":0,"客製化":0};
   clss.forEach(c=>{
     let cs=stus.filter(s=>s[0]==c);
-    let cl=logs.filter(l=>l[0]==td&&l[1]==c);
+    let cl=logs.filter(l=>l[0]==selD&&l[1]==c);
     let ok=cl.length>0;
     let pc=cl.filter(l=>l[3]=='出席').length;
     let ab=cl.filter(l=>l[3]=='未到').map(l=>l[2]);
-    let cM={"要便當":0,"少一點":0,"多一點":0,"不要便當":0},clsOrder=0;
+    let cM={"要便當":0,"不要便當":0,"客製化":0},clsOrder=0;
     cl.forEach(l=>{
       if(l[3]=='出席'){
         let pm=parseM(l[4]);
         mCnt[pm.opt]=(mCnt[pm.opt]||0)+1;
         cM[pm.opt]=(cM[pm.opt]||0)+1;
         if(pm.opt!="不要便當")clsOrder++;
+        if(pm.opt==="客製化"){
+          customList.push(c+' - '+l[2]+(pm.note?'（'+pm.note+'）':'（未填備註）'));
+        }
         if(pm.note){
           if(!noteMap[pm.note])noteMap[pm.note]=[];
           noteMap[pm.note].push(c+'-'+l[2]);
         }
       }
     });
-    if(ok){tp+=pc;repCnt++;}
+    if(ok){tp+=pc;repCnt++;}else{unrep.push(c);}
     let st=ok?'<span style="color:#346e57;font-size:12px">✅ 已回報('+cl[0][5]+')</span>':'<span style="color:#c94a4a;font-size:12px">⚠️ 尚未回報</span>';
     let at=!ok?'等待點名':(ab.length?ab.join('、'):'全員到齊');
     rows+='<tr>' +
@@ -238,33 +333,38 @@ function drawA(){
       '<td><strong>'+(ok?pc:0)+'</strong> / '+cs.length+' 人<div style="font-size:12px;color:#c94a4a">未到：'+at+'</div></td>' +
       '<td><strong style="color:#346e57">'+clsOrder+' 個</strong></td>' +
       '<td>'+cM["要便當"]+'</td>' +
-      '<td>'+cM["少一點"]+'</td>' +
-      '<td>'+cM["多一點"]+'</td>' +
+      '<td>'+cM["客製化"]+'</td>' +
       '<td>'+cM["不要便當"]+'</td>' +
       '</tr>';
     tx.push('【'+c+'】實到'+(ok?pc:0)+'/'+cs.length+'人(訂'+clsOrder+'個)｜未到：'+at);
   });
-  let totOrder=mCnt["要便當"]+mCnt["少一點"]+mCnt["多一點"];
+  let totOrder=mCnt["要便當"]+mCnt["客製化"];
+  let unrepBanner=unrep.length
+    ?'<div style="margin-top:8px;padding:8px 12px;background:#fdf3f3;border:1px solid #f2d6d6;border-radius:10px;color:#c94a4a;font-size:14px;font-weight:bold">⚠️ 尚未回報組別：'+unrep.join('、')+'</div>'
+    :'<div style="margin-top:8px;padding:8px 12px;background:#eef5f0;border:1px solid #d4e6da;border-radius:10px;color:#346e57;font-size:14px;font-weight:bold">🎉 全校 '+clss.length+' 組皆已回報完成！</div>';
   let noteKeys=Object.keys(noteMap),noteHtml='',noteTxt='',nl=String.fromCharCode(10);
-  if(noteKeys.length>0){
-    noteHtml='<div class="panel"><strong>⚠️ 過敏與特殊備註（已自動分類）：</strong>' +
-             noteKeys.map(k=>'<div style="margin-top:8px"><span class="tag">'+k+'（'+noteMap[k].length+'人）</span><span style="font-size:14px">'+noteMap[k].join('、')+'</span></div>').join('')+'</div>';
-    noteTxt=nl+'⚠️ 過敏與特殊備註：'+nl+noteKeys.map(k=>'・'+k+'（'+noteMap[k].length+'人）：'+noteMap[k].join('、')).join(nl);
+  if(customList.length>0 || noteKeys.length>0){
+    let cHtml=customList.length?'<div style="margin-bottom:8px"><strong>🍱 客製化便當明細（'+customList.length+'人）：</strong><div style="font-size:14px;margin-top:4px;color:#b56938">'+customList.join('、')+'</div></div>':'';
+    let nHtml=noteKeys.length?'<div><strong>⚠️ 過敏與特殊備註（已自動分類）：</strong>'+noteKeys.map(k=>'<div style="margin-top:6px"><span class="tag">'+k+'（'+noteMap[k].length+'人）</span><span style="font-size:14px">'+noteMap[k].join('、')+'</span></div>').join('')+'</div>':'';
+    noteHtml='<div class="panel">'+cHtml+nHtml+'</div>';
+    if(customList.length) noteTxt+=nl+'🍱 客製化明細：'+customList.join('、');
+    if(noteKeys.length) noteTxt+=nl+'⚠️ 過敏與特殊備註：'+nl+noteKeys.map(k=>'・'+k+'（'+noteMap[k].length+'人）：'+noteMap[k].join('、')).join(nl);
   }
-  let mealTxt=nl+'🍱 訂餐總計：共 '+totOrder+' 個（正常'+mCnt["要便當"]+'、少一點'+mCnt["少一點"]+'、多一點'+mCnt["多一點"]+'｜不要'+mCnt["不要便當"]+'）';
-  rep='📅 '+td+' 合併回覆總覽 (更新 '+tm+')'+nl+'📊 總共實到：'+tp+' / '+stus.length+' 人（已回報 '+repCnt+'/'+clss.length+' 組）'+mealTxt+noteTxt+nl+'----------'+nl+tx.join(nl);
+  let mealTxt=nl+'🍱 訂餐總計：共 '+totOrder+' 個（要便當 '+mCnt["要便當"]+'、客製化 '+mCnt["客製化"]+'｜不要便當 '+mCnt["不要便當"]+'）';
+  rep='📅 '+selD+' 統計回覆總覽 (更新 '+tm+')'+nl+'📊 總共實到：'+tp+' / '+stus.length+' 人（已回報 '+repCnt+'/'+clss.length+' 組）'+mealTxt+noteTxt+nl+'----------'+nl+tx.join(nl);
   document.getElementById('aArea').innerHTML=
     '<div class="panel">' +
-      '<div style="display:flex;justify-content:space-between;margin-bottom:4px"><strong>📅 '+td+' 全校總彙整</strong><span style="font-size:13px;color:#666">更新:'+tm+'</span></div>' +
+      '<div style="display:flex;justify-content:space-between;margin-bottom:4px"><strong>📅 '+selD+' 全校總彙整</strong><span style="font-size:13px;color:#666">更新:'+tm+'</span></div>' +
       '<div style="font-size:16px">總共實到：<strong style="color:#346e57;font-size:21px">'+tp+'</strong> / 應到 '+stus.length+' 人 <span style="font-size:14px;color:#555">（已回報 '+repCnt+'/'+clss.length+' 組）</span></div>' +
+      unrepBanner +
       '<div class="grid4">' +
         '<div class="kbox kb1"><div class="kt">今日訂餐總計</div><div class="kn">'+totOrder+'<span>個</span></div></div>' +
-        '<div class="kbox kb2"><div class="kt">正常</div><div class="kn">'+mCnt["要便當"]+'<span>個</span></div></div>' +
-        '<div class="kbox kb3"><div class="kt">少一點</div><div class="kn">'+mCnt["少一點"]+'<span>個</span></div></div>' +
-        '<div class="kbox kb4"><div class="kt">多一點</div><div class="kn">'+mCnt["多一點"]+'<span>個</span></div></div>' +
+        '<div class="kbox kb2"><div class="kt">要便當</div><div class="kn">'+mCnt["要便當"]+'<span>個</span></div></div>' +
+        '<div class="kbox kb3"><div class="kt">客製化</div><div class="kn">'+mCnt["客製化"]+'<span>個</span></div></div>' +
+        '<div class="kbox kb4"><div class="kt">不要便當</div><div class="kn">'+mCnt["不要便當"]+'<span>人</span></div></div>' +
       '</div>' +
       '<div class="tbl-box"><table>' +
-        '<thead><tr><th>組別</th><th>實到 / 應到</th><th>訂餐</th><th>正常</th><th>少一點</th><th>多一點</th><th>不要便當</th></tr></thead>' +
+        '<thead><tr><th>組別</th><th>實到 / 應到</th><th>訂餐</th><th>要便當</th><th>客製化</th><th>不要便當</th></tr></thead>' +
         '<tbody>'+rows+'</tbody>' +
       '</table></div>' +
     '</div>' + noteHtml;
