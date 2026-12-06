@@ -22,22 +22,23 @@ select,input,button{padding:9px;font-size:15px;border-radius:10px;border:1px sol
 .card{background:#fff;border:1px solid #e5e7e0;border-radius:14px;padding:13px;margin-bottom:10px}
 .card.is-ok{border-color:#b8d8c8;background:#fafdfb}
 .card.no-row{background:#fdf7f7;border-color:#f2d6d6}
-.row1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.cls-badge{font-size:12px;background:#eef2e6;color:#346e57;padding:3px 8px;border-radius:6px;font-weight:bold}
-.row1 strong{font-size:16px;color:#222;min-width:95px;margin-right:auto}
+.row1{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.cls-badge{font-size:12px;background:#eef2e6;color:#346e57;padding:3px 7px;border-radius:6px;font-weight:bold}
+.care-badge{font-size:12px;background:#f0f2f5;color:#556;padding:3px 7px;border-radius:6px}
+.row1 strong{font-size:16px;color:#222;min-width:85px;margin-right:auto}
 .pills{display:flex;gap:6px;flex-wrap:wrap}
-.pill{border:1px solid #e2e5df;background:#f7f8f5;color:#555;padding:6px 13px;border-radius:20px;font-size:13px;font-weight:bold;cursor:pointer}
+.pill{border:1px solid #e2e5df;background:#f7f8f5;color:#555;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold;cursor:pointer}
 .pill.on-要便當{background:#346e57;color:#fff;border-color:#346e57}
 .pill.on-不要便當{background:#7d8582;color:#fff;border-color:#7d8582}
 .pill.on-客製化{background:#c87d4b;color:#fff;border-color:#c87d4b}
 .row2{margin-top:9px}
 .card .mTxt{width:100%;background:#f8f9f6;border:1px solid #eceee8;font-size:14px}
-.blank{background:#f0f2ed;color:#555;border:1px solid #d5d8d0;font-weight:bold;border-radius:20px;padding:7px 14px;cursor:pointer;min-width:94px}
-.ok{background:#346e57;color:#fff;border:none;font-weight:bold;border-radius:20px;padding:7px 14px;cursor:pointer;min-width:94px}
-.no{background:#c94a4a;color:#fff;border:none;font-weight:bold;border-radius:20px;padding:7px 14px;cursor:pointer;min-width:94px}
+.blank{background:#f0f2ed;color:#555;border:1px solid #d5d8d0;font-weight:bold;border-radius:20px;padding:7px 13px;cursor:pointer;min-width:92px}
+.ok{background:#346e57;color:#fff;border:none;font-weight:bold;border-radius:20px;padding:7px 13px;cursor:pointer;min-width:92px}
+.no{background:#c94a4a;color:#fff;border:none;font-weight:bold;border-radius:20px;padding:7px 13px;cursor:pointer;min-width:92px}
 .btn-all{background:#fff;border:1px solid #d5d8d0;color:#346e57;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold;cursor:pointer;margin-left:auto}
 .main{width:100%;background:#346e57;color:#fff;border:none;padding:14px;font-size:17px;font-weight:bold;margin-top:6px;cursor:pointer;border-radius:14px}
-.line{background:#06c755;color:#fff;border:none;font-weight:bold;cursor:pointer;border-radius:12px}
+.img-btn{background:#06c755;color:#fff;border:none;font-weight:bold;cursor:pointer;border-radius:12px}
 .grid4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
 .kbox{border-radius:14px;padding:14px;border:1px solid #e5e7e0}
 .kbox .kt{font-size:13px;color:#555;margin-bottom:4px;font-weight:bold}
@@ -51,7 +52,11 @@ table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
 th{background:#f6f7f3;color:#555;padding:10px 8px;border-bottom:1px solid #e5e7e0}
 td{padding:11px 8px;border-bottom:1px solid #f0f1ec}
 .tag{display:inline-block;background:#fbf3ed;color:#b56938;border:1px solid #f0decb;padding:3px 8px;border-radius:6px;font-weight:bold;margin-right:6px}
-.mgr-row{display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #f0f1ec}
+.mgr-row{display:flex;gap:5px;align-items:center;padding:8px 0;border-bottom:1px solid #f0f1ec;flex-wrap:wrap}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99;padding:16px;overflow-y:auto;align-items:center;justify-content:center}
+.modal.show{display:flex}
+.modal-box{background:#fff;border-radius:16px;padding:16px;max-width:480px;width:100%;text-align:center}
+.modal-box img{width:100%;border-radius:10px;border:1px solid #ddd;margin:10px 0}
 </style>
 </head>
 <body>
@@ -70,7 +75,7 @@ td{padding:11px 8px;border-bottom:1px solid #f0f1ec}
         <span id="dTxt" style="font-size:14px;font-weight:bold;color:#346e57;background:#eef5f0;border:1px solid #d4e6da;padding:8px 12px;border-radius:10px"></span>
       </div>
       <div style="display:flex;gap:6px">
-        <input id="qBox" oninput="filterCards()" placeholder="🔍 搜尋名字/家人（可用空白鍵一次搜多人）" style="flex:1;background:#f8f9f6">
+        <input id="qBox" oninput="filterCards()" placeholder="🔍 搜尋求道名字、關心人或組別（可用空白鍵搜多人）" style="flex:1;background:#f8f9f6">
         <button type="button" onclick="document.getElementById('qBox').value='';filterCards()" style="background:#f0f2ed;color:#555;border:none;padding:0 12px">清除</button>
       </div>
       <div class="filter-row">
@@ -87,27 +92,39 @@ td{padding:11px 8px;border-bottom:1px solid #f0f1ec}
     <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
       <select id="repDateSel" onchange="drawA()" style="font-weight:bold;background:#fff;color:#24332c"></select>
       <button onclick="load()" style="flex:1;background:#eef5f0;color:#346e57;border:1px solid #d4e6da;font-weight:bold">🔄 重新整理</button>
-      <button onclick="cpLine()" class="line" style="flex:2">📋 複製報表傳 LINE</button>
+      <button onclick="genImg()" class="img-btn" style="flex:2">🖼️ 產生報表圖片傳 LINE</button>
     </div>
     <div id="aArea"></div>
   </div>
   <div id="p3" class="page">
     <div class="panel">
       <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap">
-        <select id="aCls" style="width:95px;background:#f8f9f6"></select>
+        <select id="aCls" style="width:88px;background:#f8f9f6"></select>
+        <input id="aCare" placeholder="關心人姓名" style="width:105px;background:#f8f9f6">
         <input id="aName" placeholder="求道名字" style="flex:1;min-width:90px;background:#f8f9f6">
-        <input id="aNote" placeholder="預設備註(選填)" style="width:120px;background:#f8f9f6">
+        <input id="aNote" placeholder="記憶午餐(選填)" style="width:105px;background:#f8f9f6">
         <button onclick="addS()" style="background:#346e57;color:#fff;border:none;font-weight:bold">＋新增</button>
       </div>
-      <input id="sBox" oninput="drawM()" placeholder="🔍 搜尋學員名字或組別..." style="width:100%;margin-bottom:8px;background:#f8f9f6">
+      <input id="sBox" oninput="drawM()" placeholder="🔍 搜尋求道名字、關心人或組別..." style="width:100%;margin-bottom:8px;background:#f8f9f6">
       <div id="mArea"></div>
       <button class="main" id="mBtn" onclick="saveS()">💾 儲存名單變更</button>
     </div>
   </div>
 </div>
+<div class="modal" id="imgModal" onclick="if(event.target===this)this.classList.remove('show')">
+  <div class="modal-box">
+    <strong style="font-size:17px;color:#24332c">📊 今日統計報表圖片</strong>
+    <div style="font-size:12px;color:#666;margin-top:4px">可點下方綠色按鈕直接分享至 LINE，或長按圖片儲存</div>
+    <img id="repImg" src="" alt="報表圖片">
+    <div style="display:flex;gap:8px">
+      <button onclick="document.getElementById('imgModal').classList.remove('show')" style="flex:1;background:#f0f2ed;border:none;font-weight:bold">關閉</button>
+      <button onclick="shareImg()" class="img-btn" style="flex:2;padding:12px">📤 分享圖片至 LINE</button>
+    </div>
+  </div>
+</div>
 <script>
-const API = "https://script.google.com/macros/s/" + "AKfycbwIqzwwXgnN6_zN58rure6vzvcp8DQYpc2ZVbLQugJG07DlXJpZgBMSuUk-mCwIdedUAw/exec";
-let stus=[],logs=[],clss=[],rep="",td="",dirty=false,lastCls="ALL",curFilter="all";
+const API = "https://" + "script.google.com/macros/s/" + "AKfycbzDxAiMWq_hSeSztwhSc-pHupu-951Vxz3-Xy0liYvE_RZYWov0zZUaELs2z2qt1tvVYw/exec";
+let stus=[],logs=[],clss=[],td="",dirty=false,lastCls="ALL",curFilter="all",lastRepData=null,lastBlob=null;
 const opts=["要便當","不要便當","客製化"];
 function parseM(str){
   let s=String(str||'').trim();
@@ -185,8 +202,8 @@ function filterCards(){
     let st=card.dataset.st;
     if(st==='blank') blankCnt++;
     if(st==='ok') okCnt++;
-    let name=card.dataset.n,cls=card.dataset.cls;
-    let matchQ=!terms.length || terms.some(t=>name.indexOf(t)!==-1 || cls.indexOf(t)!==-1);
+    let name=card.dataset.n,cls=card.dataset.cls,care=card.dataset.care;
+    let matchQ=!terms.length || terms.some(t=>name.indexOf(t)!==-1 || cls.indexOf(t)!==-1 || (care && care.indexOf(t)!==-1));
     let matchF=(curFilter==='all') || (curFilter==='blank' && st==='blank') || (curFilter==='ok' && st==='ok');
     card.style.display=(matchQ && matchF)?'':'none';
   });
@@ -209,12 +226,15 @@ function drawL(){
     let btnTxt=st==='ok'?'✅ 出席':(st==='no'?'❌ 未到':'⬜ 未點名');
     let cardCls=st==='ok'?'card is-ok':(st==='no'?'card no-row':'card');
     let clsTag=(c==='ALL')?'<span class="cls-badge">'+s[0]+'</span>':'';
+    let care=(s[3]||'').trim();
+    let careTag=care?'<span class="care-badge">關心:'+care+'</span>':'';
     let pillsHtml=opts.map(m=>'<button type="button" class="pill'+(curOpt===m?' on-'+m:'')+'" onclick="pickMeal(this,\''+m+'\')">'+m+'</button>').join('');
-    return '<div class="'+cardCls+'" data-cls="'+s[0]+'" data-n="'+s[1]+'" data-st="'+st+'" data-meal="'+(curOpt||pm.opt)+'" data-def="'+pm.opt+'">' +
+    return '<div class="'+cardCls+'" data-cls="'+s[0]+'" data-n="'+s[1]+'" data-care="'+care+'" data-st="'+st+'" data-meal="'+(curOpt||pm.opt)+'" data-def="'+pm.opt+'">' +
       '<div class="row1">' +
         '<button type="button" class="'+btnCls+'" onclick="tog(this)">'+btnTxt+'</button>' +
         clsTag +
         '<strong>'+s[1]+'</strong>' +
+        careTag +
         '<div class="pills">'+pillsHtml+'</div>' +
       '</div>' +
       '<div class="row2">' +
@@ -278,7 +298,7 @@ async function send(){
     let opt=isOk?x.dataset.meal:'不要便當';
     let txt=x.querySelector('.mTxt').value.trim();
     let memOpt=isOk?opt:(x.dataset.def||'要便當');
-    byCls[cls].push({n:x.dataset.n,s:isOk?'出席':'未到',m:opt+(txt?'('+txt+')':''),mem:memOpt+(txt?'('+txt+')':'')});
+    byCls[cls].push({n:x.dataset.n,s:isOk?'出席':'未到',m:opt+(txt?'('+txt+')':''),mem:memOpt+(txt?'('+txt+')':''),care:x.dataset.care||''});
   });
   let nl=String.fromCharCode(10);
   if(!confirm('確定送出今日點名嗎？'+nl+'✅ 出席：'+okCnt+' 人'+nl+'❌ 未到（含未點名）：'+(cs.length-okCnt)+' 人')) return;
@@ -301,7 +321,7 @@ async function send(){
 function drawA(){
   let selD=document.getElementById('repDateSel').value||td;
   let tm=new Date().toLocaleTimeString('zh-TW',{hour12:false});
-  let tp=0,repCnt=0,rows='',tx=[],noteMap={},customList=[],unrep=[];
+  let tp=0,repCnt=0,rows='',noteMap={},customList=[],unrep=[],clsList=[];
   let mCnt={"要便當":0,"不要便當":0,"客製化":0};
   clss.forEach(c=>{
     let cs=stus.filter(s=>s[0]==c);
@@ -328,6 +348,7 @@ function drawA(){
     if(ok){tp+=pc;repCnt++;}else{unrep.push(c);}
     let st=ok?'<span style="color:#346e57;font-size:12px">✅ 已回報('+cl[0][5]+')</span>':'<span style="color:#c94a4a;font-size:12px">⚠️ 尚未回報</span>';
     let at=!ok?'等待點名':(ab.length?ab.join('、'):'全員到齊');
+    clsList.push({c:c,ok:ok,pc:ok?pc:0,tot:cs.length,ord:clsOrder,m1:cM["要便當"],m3:cM["客製化"],m2:cM["不要便當"]});
     rows+='<tr>' +
       '<td><strong>'+c+'</strong><br>'+st+'</td>' +
       '<td><strong>'+(ok?pc:0)+'</strong> / '+cs.length+' 人<div style="font-size:12px;color:#c94a4a">未到：'+at+'</div></td>' +
@@ -336,22 +357,18 @@ function drawA(){
       '<td>'+cM["客製化"]+'</td>' +
       '<td>'+cM["不要便當"]+'</td>' +
       '</tr>';
-    tx.push('【'+c+'】實到'+(ok?pc:0)+'/'+cs.length+'人(訂'+clsOrder+'個)｜未到：'+at);
   });
   let totOrder=mCnt["要便當"]+mCnt["客製化"];
+  lastRepData={selD:selD,tm:tm,tp:tp,totStu:stus.length,repCnt:repCnt,totCls:clss.length,totOrder:totOrder,mCnt:mCnt,customList:customList,noteMap:noteMap,clsList:clsList};
   let unrepBanner=unrep.length
     ?'<div style="margin-top:8px;padding:8px 12px;background:#fdf3f3;border:1px solid #f2d6d6;border-radius:10px;color:#c94a4a;font-size:14px;font-weight:bold">⚠️ 尚未回報組別：'+unrep.join('、')+'</div>'
     :'<div style="margin-top:8px;padding:8px 12px;background:#eef5f0;border:1px solid #d4e6da;border-radius:10px;color:#346e57;font-size:14px;font-weight:bold">🎉 全校 '+clss.length+' 組皆已回報完成！</div>';
-  let noteKeys=Object.keys(noteMap),noteHtml='',noteTxt='',nl=String.fromCharCode(10);
+  let noteKeys=Object.keys(noteMap),noteHtml='';
   if(customList.length>0 || noteKeys.length>0){
     let cHtml=customList.length?'<div style="margin-bottom:8px"><strong>🍱 客製化便當明細（'+customList.length+'人）：</strong><div style="font-size:14px;margin-top:4px;color:#b56938">'+customList.join('、')+'</div></div>':'';
     let nHtml=noteKeys.length?'<div><strong>⚠️ 過敏與特殊備註（已自動分類）：</strong>'+noteKeys.map(k=>'<div style="margin-top:6px"><span class="tag">'+k+'（'+noteMap[k].length+'人）</span><span style="font-size:14px">'+noteMap[k].join('、')+'</span></div>').join('')+'</div>':'';
-    noteHtml='<div class="panel">'+cHtml+nHtml+'</div>';
-    if(customList.length) noteTxt+=nl+'🍱 客製化明細：'+customList.join('、');
-    if(noteKeys.length) noteTxt+=nl+'⚠️ 過敏與特殊備註：'+nl+noteKeys.map(k=>'・'+k+'（'+noteMap[k].length+'人）：'+noteMap[k].join('、')).join(nl);
+    noteHtml='<div class="panel" style="background:#fffdf9;border-color:#f0decb">'+cHtml+nHtml+'</div>';
   }
-  let mealTxt=nl+'🍱 訂餐總計：共 '+totOrder+' 個（要便當 '+mCnt["要便當"]+'、客製化 '+mCnt["客製化"]+'｜不要便當 '+mCnt["不要便當"]+'）';
-  rep='📅 '+selD+' 統計回覆總覽 (更新 '+tm+')'+nl+'📊 總共實到：'+tp+' / '+stus.length+' 人（已回報 '+repCnt+'/'+clss.length+' 組）'+mealTxt+noteTxt+nl+'----------'+nl+tx.join(nl);
   document.getElementById('aArea').innerHTML=
     '<div class="panel">' +
       '<div style="display:flex;justify-content:space-between;margin-bottom:4px"><strong>📅 '+selD+' 全校總彙整</strong><span style="font-size:13px;color:#666">更新:'+tm+'</span></div>' +
@@ -363,31 +380,104 @@ function drawA(){
         '<div class="kbox kb3"><div class="kt">客製化</div><div class="kn">'+mCnt["客製化"]+'<span>個</span></div></div>' +
         '<div class="kbox kb4"><div class="kt">不要便當</div><div class="kn">'+mCnt["不要便當"]+'<span>人</span></div></div>' +
       '</div>' +
-      '<div class="tbl-box"><table>' +
-        '<thead><tr><th>組別</th><th>實到 / 應到</th><th>訂餐</th><th>要便當</th><th>客製化</th><th>不要便當</th></tr></thead>' +
-        '<tbody>'+rows+'</tbody>' +
-      '</table></div>' +
-    '</div>' + noteHtml;
+    '</div>' +
+    noteHtml +
+    '<div class="panel"><div class="tbl-box" style="margin-top:0"><table>' +
+      '<thead><tr><th>組別</th><th>實到 / 應到</th><th>訂餐</th><th>要便當</th><th>客製化</th><th>不要便當</th></tr></thead>' +
+      '<tbody>'+rows+'</tbody>' +
+    '</table></div></div>';
 }
-function cpLine(){
-  navigator.clipboard.writeText(rep).then(()=>alert('✅ 已複製今日報表！可直接去 LINE 貼上')).catch(()=>prompt('請複製：',rep));
+function genImg(){
+  if(!lastRepData) return;
+  let d=lastRepData,noteKeys=Object.keys(d.noteMap);
+  let extraH=(d.customList.length?46:0)+(noteKeys.length*30);
+  let H=460+(d.clsList.length*38)+extraH;
+  let cv=document.createElement('canvas');
+  cv.width=760;cv.height=H;
+  let ctx=cv.getContext('2d');
+  ctx.fillStyle='#f5f6f2';ctx.fillRect(0,0,760,H);
+  ctx.fillStyle='#346e57';ctx.fillRect(0,0,760,82);
+  ctx.fillStyle='#ffffff';ctx.font='bold 28px sans-serif';
+  ctx.fillText('🏫 菩提同心點名與午餐統計報表',28,50);
+  ctx.font='18px sans-serif';ctx.fillText(d.selD+' ('+d.tm+')',550,50);
+  ctx.fillStyle='#2c3531';ctx.font='bold 24px sans-serif';
+  ctx.fillText('📊 總實到：'+d.tp+' / '+d.totStu+' 人（已回報 '+d.repCnt+'/'+d.totCls+' 組）',28,125);
+  let cards=[
+    {t:'今日訂餐總計',v:d.totOrder+' 個',bg:'#ffffff',c:'#2c3531'},
+    {t:'要便當',v:d.mCnt['要便當']+' 個',bg:'#eef5f0',c:'#346e57'},
+    {t:'客製化',v:d.mCnt['客製化']+' 個',bg:'#fbf3ed',c:'#c87d4b'},
+    {t:'不要便當',v:d.mCnt['不要便當']+' 人',bg:'#eceeed',c:'#555555'}
+  ];
+  cards.forEach((k,idx)=>{
+    let x=28+idx*178;
+    ctx.fillStyle=k.bg;ctx.fillRect(x,148,168,92);
+    ctx.strokeStyle='#dcded8';ctx.strokeRect(x,148,168,92);
+    ctx.fillStyle='#555';ctx.font='bold 16px sans-serif';ctx.fillText(k.t,x+14,176);
+    ctx.fillStyle=k.c;ctx.font='bold 30px sans-serif';ctx.fillText(k.v,x+14,220);
+  });
+  let y=275;
+  if(d.customList.length){
+    ctx.fillStyle='#b56938';ctx.font='bold 18px sans-serif';
+    ctx.fillText('🍱 客製化明細：'+d.customList.join('、'),28,y);
+    y+=38;
+  }
+  noteKeys.forEach(k=>{
+    ctx.fillStyle='#856404';ctx.font='bold 17px sans-serif';
+    ctx.fillText('⚠️ '+k+'（'+d.noteMap[k].length+'人）：'+d.noteMap[k].join('、'),28,y);
+    y+=30;
+  });
+  y+=10;
+  ctx.fillStyle='#346e57';ctx.fillRect(28,y,704,40);
+  ctx.fillStyle='#fff';ctx.font='bold 17px sans-serif';
+  let cols=[42,160,310,415,520,625],hdrs=['組別','實到/應到','訂餐','要便當','客製化','不要便當'];
+  hdrs.forEach((h,i)=>ctx.fillText(h,cols[i],y+26));
+  y+=40;
+  d.clsList.forEach((r,i)=>{
+    ctx.fillStyle=(i%2===0)?'#ffffff':'#f7f8f5';
+    ctx.fillRect(28,y,704,38);
+    ctx.strokeStyle='#e5e7e0';ctx.strokeRect(28,y,704,38);
+    ctx.fillStyle='#222';ctx.font='bold 17px sans-serif';ctx.fillText(r.c,cols[0],y+25);
+    ctx.font='17px sans-serif';
+    ctx.fillText(r.pc+'/'+r.tot+'人',cols[1],y+25);
+    ctx.fillStyle='#346e57';ctx.font='bold 17px sans-serif';ctx.fillText(r.ord+'個',cols[2],y+25);
+    ctx.fillStyle='#333';ctx.font='17px sans-serif';
+    ctx.fillText(String(r.m1),cols[3],y+25);
+    ctx.fillText(String(r.m3),cols[4],y+25);
+    ctx.fillText(String(r.m2),cols[5],y+25);
+    y+=38;
+  });
+  cv.toBlob(b=>{
+    lastBlob=b;
+    document.getElementById('repImg').src=URL.createObjectURL(b);
+    document.getElementById('imgModal').classList.add('show');
+  },'image/png');
+}
+async function shareImg(){
+  if(!lastBlob) return;
+  let file=new File([lastBlob],'rollcall-report.png',{type:'image/png'});
+  if(navigator.canShare && navigator.canShare({files:[file]})){
+    try{ await navigator.share({files:[file],title:'菩提同心點名統計報表'}); return; }catch(e){}
+  }
+  alert('請直接用手指「長按上方圖片」選擇「儲存影像」或「拷貝」，再到 LINE 貼上傳送即可！');
 }
 function drawM(){
   let q=(document.getElementById('sBox').value||'').trim();
   document.getElementById('mArea').innerHTML=stus.map((s,i)=>{
-    if(q && s[0].indexOf(q)===-1 && s[1].indexOf(q)===-1) return '';
+    let care=s[3]||'';
+    if(q && s[0].indexOf(q)===-1 && s[1].indexOf(q)===-1 && care.indexOf(q)===-1) return '';
     return '<div class="mgr-row">' +
-      '<input value="'+s[0]+'" onchange="stus['+i+'][0]=this.value" style="width:75px;background:#f8f9f6">' +
-      '<input value="'+s[1]+'" onchange="stus['+i+'][1]=this.value" style="flex:1;min-width:75px;background:#f8f9f6">' +
-      '<input value="'+(s[2]||'')+'" placeholder="記憶午餐" onchange="stus['+i+'][2]=this.value" style="width:115px;background:#f8f9f6">' +
+      '<input value="'+s[0]+'" onchange="stus['+i+'][0]=this.value" style="width:68px;background:#f8f9f6">' +
+      '<input value="'+care+'" placeholder="關心人" onchange="stus['+i+'][3]=this.value" style="width:85px;background:#f8f9f6">' +
+      '<input value="'+s[1]+'" onchange="stus['+i+'][1]=this.value" style="flex:1;min-width:85px;background:#f8f9f6">' +
+      '<input value="'+(s[2]||'')+'" placeholder="記憶午餐" onchange="stus['+i+'][2]=this.value" style="width:95px;background:#f8f9f6">' +
       '<button onclick="stus.splice('+i+',1);drawM()" style="background:#fdf3f3;color:#c94a4a;border:1px solid #f3d4d4">刪</button></div>';
   }).join('');
 }
 function addS(){
-  let c=document.getElementById('aCls').value,n=document.getElementById('aName').value.trim(),m=document.getElementById('aNote').value.trim();
+  let c=document.getElementById('aCls').value,care=document.getElementById('aCare').value.trim(),n=document.getElementById('aName').value.trim(),m=document.getElementById('aNote').value.trim();
   if(!n)return alert('請輸入求道名字');
-  stus.push([c,n,m]);
-  document.getElementById('aName').value='';document.getElementById('aNote').value='';
+  stus.push([c,n,m,care]);
+  document.getElementById('aCare').value='';document.getElementById('aName').value='';document.getElementById('aNote').value='';
   drawM();
 }
 async function saveS(){
@@ -395,7 +485,7 @@ async function saveS(){
   b.innerText='⏳ 儲存中...';b.disabled=true;
   try{
     await fetch(API,{method:'POST',mode:'no-cors',body:JSON.stringify({action:'updStus',stus:stus})});
-    alert('✅ 名單已同步更新！');
+    alert('✅ 名單與關心人資料已同步更新！');
     setTimeout(()=>load(),1200);
   }catch(e){
     alert('❌ 儲存失敗');
@@ -408,4 +498,3 @@ load();
 </script>
 </body>
 </html>
-
