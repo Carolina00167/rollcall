@@ -20,7 +20,7 @@ select,input,button{padding:9px;font-size:15px;border-radius:10px;border:1px sol
 .fchip{border:1px solid #dcded8;background:#f7f8f5;color:#555;padding:6px 11px;border-radius:20px;font-size:13px;font-weight:bold;cursor:pointer}
 .fchip.active{background:#346e57;color:#fff;border-color:#346e57}
 .fam-box{background:#fbf9fd;border:2px solid #d8cde8;border-radius:16px;padding:10px;margin-bottom:12px}
-.fam-hdr{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 10px;color:#5b3d85;font-weight:bold;font-size:15px}
+.fam-hdr{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 10px;color:#5b3d85;font-weight:bold;font-size:15px;gap:6px}
 .btn-fam-ok{background:#6b4c9a;color:#fff;border:none;padding:6px 12px;border-radius:18px;font-size:13px;font-weight:bold;cursor:pointer}
 .card{background:#fff;border:1px solid #e5e7e0;border-radius:14px;padding:12px;margin-bottom:8px}
 .fam-box .card:last-child{margin-bottom:0}
@@ -56,9 +56,10 @@ table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
 th{background:#f6f7f3;color:#555;padding:10px 8px;border-bottom:1px solid #e5e7e0}
 td{padding:11px 8px;border-bottom:1px solid #f0f1ec}
 .tag{display:inline-block;background:#fbf3ed;color:#b56938;border:1px solid #f0decb;padding:3px 8px;border-radius:6px;font-weight:bold;margin-right:6px}
-.mgr-row{display:flex;gap:4px;align-items:center;padding:8px 0;border-bottom:1px solid #f0f1ec;flex-wrap:wrap}
-.fam-pill{font-size:12px;background:#f3eef8;color:#6b4c9a;padding:2px 7px;border-radius:6px;font-weight:bold}
-.mv-btn{background:#f0f2ed;border:1px solid #dcded8;color:#444;padding:5px 8px;border-radius:8px;font-size:13px;cursor:pointer}
+.mgr-row{display:flex;gap:5px;align-items:center;padding:8px 4px;border-bottom:1px solid #f0f1ec;flex-wrap:wrap;background:#fff;border-radius:10px;margin-bottom:4px}
+.mgr-fam-card{background:#fbf9fd;border:2px solid #d8cde8;border-radius:14px;padding:10px;margin-bottom:12px}
+.drag-h{touch-action:none;cursor:grab;padding:6px 10px;background:#eceee8;color:#444;border-radius:8px;font-weight:bold;user-select:none;font-size:16px}
+.dragging-item{opacity:0.55;background:#eef5f0 !important;box-shadow:0 4px 12px rgba(0,0,0,.15)}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99;padding:16px;overflow-y:auto;align-items:center;justify-content:center}
 .modal.show{display:flex}
 .modal-box{background:#fff;border-radius:16px;padding:16px;max-width:480px;width:100%;text-align:center}
@@ -109,9 +110,14 @@ td{padding:11px 8px;border-bottom:1px solid #f0f1ec}
   </div>
   <div id="p3" class="page">
     <div class="panel">
+      <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;align-items:center">
+        <button type="button" class="fchip active" id="mt_all" onclick="setMType('all',this)">全部</button>
+        <button type="button" class="fchip" id="mt_fam" onclick="setMType('fam',this)">👨‍👩‍👧‍👦 家族群組</button>
+        <button type="button" class="fchip" id="mt_ind" onclick="setMType('ind',this)">👤 單人學員</button>
+      </div>
       <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap">
         <button type="button" onclick="bindFam()" style="background:#6b4c9a;color:#fff;border:none;font-weight:bold;font-size:13px">👨‍👩‍👧‍👦 勾選設為同一家族</button>
-        <button type="button" onclick="unbindFam()" style="background:#f0f2ed;color:#555;border:none;font-size:13px">解除家族</button>
+        <button type="button" onclick="unbindFam()" style="background:#f0f2ed;color:#555;border:none;font-size:13px">變回單人</button>
         <button type="button" onclick="clearAllMemos()" style="background:#fdf3f3;color:#c94a4a;border:1px solid #f3d4d4;font-size:13px;margin-left:auto">🧹 清空所有備註</button>
       </div>
       <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap">
@@ -122,6 +128,7 @@ td{padding:11px 8px;border-bottom:1px solid #f0f1ec}
         <button onclick="addS()" style="background:#346e57;color:#fff;border:none;font-weight:bold">＋新增</button>
       </div>
       <input id="sBox" oninput="drawM()" placeholder="🔍 搜尋求道名字、關心人或組別..." style="width:100%;margin-bottom:8px;background:#f8f9f6">
+      <div style="font-size:12px;color:#666;margin-bottom:8px">💡 按住左側 <strong>☰</strong> 可上下拖曳調整順序（家族第一位自動當作代表名稱）</div>
       <div id="mArea"></div>
       <button class="main" id="mBtn" onclick="saveS()">💾 儲存名單變更</button>
     </div>
@@ -140,7 +147,7 @@ td{padding:11px 8px;border-bottom:1px solid #f0f1ec}
 </div>
 <script>
 const API = ["https://script", ".google.com", "/macros/s/AKfycbzDxAiMWq_hSeSztwhSc-pHupu-951Vxz3-Xy0liYvE_RZYWov0zZUaELs2z2qt1tvVYw/exec"].join("");
-let stus=[],logs=[],clss=[],td="",dirty=false,lastCls="ALL",curFilter="all",curType="all",lastRepData=null,lastBlob=null;
+let stus=[],logs=[],clss=[],td="",dirty=false,lastCls="ALL",curFilter="all",curType="all",curMType="all",lastRepData=null,lastBlob=null;
 const opts=["要便當","不要便當","客製化"];
 function parseLogM(str){
   let s=String(str||'').trim();
@@ -357,7 +364,6 @@ function send(){
     :('確定送出【'+c+'】今日點名嗎？'+nl+'✅ 出席：'+okCnt+' 人'+nl+'❌ 未到（含未點名）：'+(rc.length-okCnt)+' 人');
   if(!confirm(msg)) return;
 
-  // 樂觀極速更新本機資料（0.01秒完成，不鎖畫面）
   let nowStr=new Date().toLocaleTimeString('zh-TW',{hour12:false});
   if(!isAllMode) logs=logs.filter(l=>!(l[0]==td && l[1]==c));
   else{
@@ -521,28 +527,130 @@ async function shareImg(){
   }
   alert('請直接用手指「長按上方圖片」選擇「儲存影像」或「拷貝」，再到 LINE 貼上傳送即可！');
 }
+function setMType(t,el){
+  curMType=t;
+  ['mt_all','mt_fam','mt_ind'].forEach(id=>document.getElementById(id).classList.remove('active'));
+  el.classList.add('active');
+  drawM();
+}
+function renderMRow(s,i){
+  let care=s[3]||'';
+  return '<div class="mgr-row" data-idx="'+i+'">' +
+    '<span class="drag-h" onpointerdown="startDragRow(event,this)">☰</span>' +
+    '<input type="checkbox" class="fchk" data-idx="'+i+'" style="width:19px;height:19px">' +
+    '<input value="'+s[0]+'" onchange="stus['+i+'][0]=this.value" style="width:62px;background:#f8f9f6">' +
+    '<input value="'+care+'" placeholder="關心人" onchange="stus['+i+'][3]=this.value" style="width:76px;background:#f8f9f6">' +
+    '<input value="'+s[1]+'" onchange="stus['+i+'][1]=this.value" style="flex:1;min-width:80px;background:#f8f9f6">' +
+    '<input value="'+(s[2]||'')+'" placeholder="固定備註" onchange="stus['+i+'][2]=this.value" style="width:86px;background:#f8f9f6">' +
+    '<button onclick="stus.splice('+i+',1);drawM()" style="background:#fdf3f3;color:#c94a4a;border:1px solid #f3d4d4">刪</button></div>';
+}
 function drawM(){
   let q=(document.getElementById('sBox').value||'').trim();
-  document.getElementById('mArea').innerHTML=stus.map((s,i)=>{
-    let care=s[3]||'',fid=s[4]||'';
-    if(q && s[0].indexOf(q)===-1 && s[1].indexOf(q)===-1 && care.indexOf(q)===-1) return '';
-    let fTag=fid?'<span class="fam-pill">👨‍👩‍👧‍👦 家族</span>':'';
-    return '<div class="mgr-row">' +
-      '<input type="checkbox" class="fchk" data-idx="'+i+'" style="width:20px;height:20px">' +
-      '<button type="button" class="mv-btn" onclick="mvS('+i+',-1)">⬆️</button>' +
-      '<button type="button" class="mv-btn" onclick="mvS('+i+',1)">⬇️</button>' +
-      '<input value="'+s[0]+'" onchange="stus['+i+'][0]=this.value" style="width:62px;background:#f8f9f6">' +
-      '<input value="'+care+'" placeholder="關心人" onchange="stus['+i+'][3]=this.value" style="width:76px;background:#f8f9f6">' +
-      '<input value="'+s[1]+'" onchange="stus['+i+'][1]=this.value" style="flex:1;min-width:80px;background:#f8f9f6">' +
-      fTag +
-      '<input value="'+(s[2]||'')+'" placeholder="固定備註" onchange="stus['+i+'][2]=this.value" style="width:86px;background:#f8f9f6">' +
-      '<button onclick="stus.splice('+i+',1);drawM()" style="background:#fdf3f3;color:#c94a4a;border:1px solid #f3d4d4">刪</button></div>';
-  }).join('');
+  let famMap={},famOrder=[],inds=[],famCnt=0,indCnt=0;
+  stus.forEach((s,i)=>{
+    let fid=(s[4]||'').trim();
+    if(fid){
+      if(!famMap[fid]){ famMap[fid]=[]; famOrder.push(fid); }
+      famMap[fid].push({s:s,i:i});
+      famCnt++;
+    }else{
+      inds.push({s:s,i:i});
+      indCnt++;
+    }
+  });
+  document.getElementById('mt_all').innerText='全部 ('+stus.length+')';
+  document.getElementById('mt_fam').innerText='👨‍👩‍👧‍👦 家族群組 ('+famOrder.length+'家/'+famCnt+'人)';
+  document.getElementById('mt_ind').innerText='👤 單人學員 ('+indCnt+')';
+  let html='';
+  if(curMType==='all' || curMType==='fam'){
+    famOrder.forEach(fid=>{
+      let mems=famMap[fid];
+      let match=!q || mems.some(m=>m.s[0].indexOf(q)!==-1 || m.s[1].indexOf(q)!==-1 || (m.s[3]||'').indexOf(q)!==-1);
+      if(!match) return;
+      html+='<div class="mgr-fam-card" data-fid="'+fid+'">' +
+        '<div class="fam-hdr"><span class="drag-h" onpointerdown="startDragFam(event,this)">☰</span><span style="flex:1">👨‍👩‍👧‍👦 '+mems[0].s[1]+' 家族（'+mems.length+'人）</span><button type="button" onclick="disbandFam(\''+fid+'\')" style="background:#fff;border:1px solid #d8cde8;color:#6b4c9a;padding:4px 9px;font-size:12px">解散變單人</button></div>' +
+        mems.map(m=>renderMRow(m.s,m.i)).join('') +
+      '</div>';
+    });
+  }
+  if(curMType==='all' || curMType==='ind'){
+    inds.forEach(m=>{
+      if(q && m.s[0].indexOf(q)===-1 && m.s[1].indexOf(q)===-1 && (m.s[3]||'').indexOf(q)===-1) return;
+      html+=renderMRow(m.s,m.i);
+    });
+  }
+  document.getElementById('mArea').innerHTML=html||'<div style="text-align:center;color:#888;padding:16px">目前沒有符合的成員</div>';
 }
-function mvS(i,dir){
-  let j=i+dir;
-  if(j<0 || j>=stus.length) return;
-  let tmp=stus[i]; stus[i]=stus[j]; stus[j]=tmp;
+function startDragRow(e,h){
+  e.preventDefault();
+  let row=h.closest('.mgr-row'),parent=row.parentElement;
+  row.classList.add('dragging-item');
+  function onMove(ev){
+    let siblings=Array.from(parent.children).filter(el=>el.classList.contains('mgr-row'));
+    for(let el of siblings){
+      if(el===row) continue;
+      let r=el.getBoundingClientRect();
+      if(ev.clientY>=r.top && ev.clientY<=r.bottom){
+        if(ev.clientY < r.top+r.height/2) parent.insertBefore(row,el);
+        else parent.insertBefore(row,el.nextSibling);
+        break;
+      }
+    }
+  }
+  function onUp(){
+    row.classList.remove('dragging-item');
+    window.removeEventListener('pointermove',onMove);
+    window.removeEventListener('pointerup',onUp);
+    let rows=Array.from(parent.children).filter(el=>el.classList.contains('mgr-row'));
+    let oldIdxs=rows.map(r=>Number(r.dataset.idx));
+    let sortedIdxs=oldIdxs.slice().sort((a,b)=>a-b);
+    let items=oldIdxs.map(idx=>stus[idx]);
+    sortedIdxs.forEach((slot,k)=>{ stus[slot]=items[k]; });
+    drawM();
+  }
+  window.addEventListener('pointermove',onMove);
+  window.addEventListener('pointerup',onUp);
+}
+function startDragFam(e,h){
+  e.preventDefault();
+  let card=h.closest('.mgr-fam-card'),parent=document.getElementById('mArea');
+  card.classList.add('dragging-item');
+  function onMove(ev){
+    let cards=Array.from(parent.querySelectorAll('.mgr-fam-card'));
+    for(let el of cards){
+      if(el===card) continue;
+      let r=el.getBoundingClientRect();
+      if(ev.clientY>=r.top && ev.clientY<=r.bottom){
+        if(ev.clientY < r.top+r.height/2) parent.insertBefore(card,el);
+        else parent.insertBefore(card,el.nextSibling);
+        break;
+      }
+    }
+  }
+  function onUp(){
+    card.classList.remove('dragging-item');
+    window.removeEventListener('pointermove',onMove);
+    window.removeEventListener('pointerup',onUp);
+    let cards=Array.from(parent.querySelectorAll('.mgr-fam-card'));
+    let famSeq=cards.map(c=>c.dataset.fid);
+    let famBuckets={};
+    famSeq.forEach(f=>famBuckets[f]=[]);
+    let others=[];
+    stus.forEach(s=>{
+      let f=(s[4]||'').trim();
+      if(famBuckets[f]) famBuckets[f].push(s);
+      else others.push(s);
+    });
+    let newStus=[];
+    famSeq.forEach(f=>{ newStus=newStus.concat(famBuckets[f]); });
+    stus=newStus.concat(others);
+    drawM();
+  }
+  window.addEventListener('pointermove',onMove);
+  window.addEventListener('pointerup',onUp);
+}
+function disbandFam(fid){
+  stus.forEach(s=>{ if(s[4]===fid) s[4]=''; });
   drawM();
 }
 function bindFam(){
@@ -555,7 +663,7 @@ function bindFam(){
 }
 function unbindFam(){
   let chks=Array.from(document.querySelectorAll('.fchk:checked'));
-  if(!chks.length) return alert('請勾選要解除家族的成員');
+  if(!chks.length) return alert('請勾選要變回單人的成員');
   chks.forEach(c=>{ stus[Number(c.dataset.idx)][4]=''; });
   drawM();
 }
@@ -580,7 +688,7 @@ function saveS(){
   fetch(API,{method:'POST',mode:'no-cors',body:JSON.stringify({action:'updStus',stus:stus})})
     .then(()=>{ bar.innerText="⚡ 名單與順序已極速同步！"; })
     .catch(()=>{ bar.innerText="⚠️ 網路不穩，已暫存本機"; });
-  alert('⚡ 名單與上下順序已極速儲存完成！');
+  alert('⚡ 名單與順序已極速儲存完成！');
 }
 const cached=localStorage.getItem('puti_cache');
 if(cached){ try{ applyData(JSON.parse(cached)); }catch(e){} }
